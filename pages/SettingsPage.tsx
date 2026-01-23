@@ -2,7 +2,29 @@
 import React, { useState } from 'react';
 
 const SettingsPage: React.FC = () => {
+  const [activeTab, setActiveTab] = useState('Search Filters');
+  const [location, setLocation] = useState('Madrid, Centro');
+  const [propertyTypes, setPropertyTypes] = useState(['Apartment']);
   const [fsboOnly, setFsboOnly] = useState(true);
+  const [keywords, setKeywords] = useState(['subasta', 'alquiler', 'embargo']);
+  const [newKeyword, setNewKeyword] = useState('');
+
+  const togglePropertyType = (type: string) => {
+    setPropertyTypes(prev =>
+      prev.includes(type) ? prev.filter(t => t !== type) : [...prev, type]
+    );
+  };
+
+  const addKeyword = () => {
+    if (newKeyword && !keywords.includes(newKeyword)) {
+      setKeywords([...keywords, newKeyword]);
+      setNewKeyword('');
+    }
+  };
+
+  const removeKeyword = (word: string) => {
+    setKeywords(keywords.filter(k => k !== word));
+  };
 
   return (
     <div className="flex flex-1 px-10 py-8 gap-8 max-w-[1440px] mx-auto w-full">
@@ -13,21 +35,22 @@ const SettingsPage: React.FC = () => {
             <p className="text-[#617589] text-xs font-normal">Madrid Lead Generation</p>
           </div>
           <div className="flex flex-col gap-1">
-            <button className="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-semibold text-left">
-              <span className="material-symbols-outlined">tune</span>
-              <span className="text-sm">Search Filters</span>
-            </button>
-            <button className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#f0f2f4] dark:hover:bg-gray-800 transition-colors text-left">
-              <span className="material-symbols-outlined">schedule</span>
-              <span className="text-sm">Automation</span>
-            </button>
-            <button className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#f0f2f4] dark:hover:bg-gray-800 transition-colors text-left">
-              <span className="material-symbols-outlined">history</span>
-              <span className="text-sm">Lead History</span>
-            </button>
+            {['Search Filters', 'Automation', 'Lead History'].map(tab => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`flex items-center gap-3 px-3 py-2 rounded-lg font-semibold text-left transition-colors ${activeTab === tab ? 'bg-primary/10 text-primary' : 'hover:bg-[#f0f2f4] dark:hover:bg-gray-800 text-gray-500'
+                  }`}
+              >
+                <span className="material-symbols-outlined text-sm">
+                  {tab === 'Search Filters' ? 'tune' : tab === 'Automation' ? 'schedule' : 'history'}
+                </span>
+                <span className="text-sm">{tab}</span>
+              </button>
+            ))}
           </div>
         </div>
-        
+
         <div className="bg-primary/5 dark:bg-primary/10 p-4 rounded-xl border border-primary/20">
           <h3 className="text-xs font-bold text-primary uppercase tracking-wider mb-2">Usage stats</h3>
           <div className="flex justify-between items-center mb-1">
@@ -47,10 +70,10 @@ const SettingsPage: React.FC = () => {
             <p className="text-[#617589] text-base font-normal">Define search parameters and automation schedules for FSBO listings.</p>
           </div>
           <div className="flex gap-3">
-            <button className="flex items-center justify-center rounded-lg h-10 px-4 bg-white dark:bg-gray-800 border border-[#dbe0e6] dark:border-gray-700 text-sm font-bold">
+            <button className="flex items-center justify-center rounded-lg h-10 px-4 bg-white dark:bg-gray-800 border border-[#dbe0e6] dark:border-gray-700 text-sm font-bold active:scale-95 transition-transform">
               Discard Changes
             </button>
-            <button className="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold">
+            <button className="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold active:scale-95 transition-transform">
               Save Settings
             </button>
           </div>
@@ -66,7 +89,11 @@ const SettingsPage: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
                   <label className="text-sm font-semibold">Location</label>
-                  <select className="form-select w-full rounded-lg border-[#dbe0e6] dark:border-gray-700 dark:bg-gray-800 h-12 px-4 text-sm focus:ring-primary">
+                  <select
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    className="form-select w-full rounded-lg border-[#dbe0e6] dark:border-gray-700 dark:bg-gray-800 h-12 px-4 text-sm focus:ring-primary"
+                  >
                     <option>Madrid, Centro</option>
                     <option>Barcelona, Eixample</option>
                     <option>Valencia, City Center</option>
@@ -76,11 +103,11 @@ const SettingsPage: React.FC = () => {
                   <label className="text-sm font-semibold">Property Type</label>
                   <div className="flex flex-wrap gap-2">
                     {['Apartment', 'House', 'Penthouse', 'Studio'].map(type => (
-                      <button 
-                        key={type} 
-                        className={`px-3 py-2 rounded-lg border text-xs font-bold transition-all ${
-                          type === 'Apartment' ? 'border-primary bg-primary/10 text-primary' : 'border-[#dbe0e6] dark:border-gray-700 text-gray-500'
-                        }`}
+                      <button
+                        key={type}
+                        onClick={() => togglePropertyType(type)}
+                        className={`px-3 py-2 rounded-lg border text-xs font-bold transition-all ${propertyTypes.includes(type) ? 'border-primary bg-primary/10 text-primary' : 'border-[#dbe0e6] dark:border-gray-700 text-gray-500'
+                          }`}
                       >
                         {type}
                       </button>
@@ -92,7 +119,7 @@ const SettingsPage: React.FC = () => {
                     <span className="text-sm font-bold text-primary">Particular Sellers Only (FSBO)</span>
                     <p className="text-xs text-[#617589]">Filter out agency listings to find direct private opportunities.</p>
                   </div>
-                  <button 
+                  <button
                     onClick={() => setFsboOnly(!fsboOnly)}
                     className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none ${fsboOnly ? 'bg-primary' : 'bg-gray-200'}`}
                   >
@@ -109,13 +136,19 @@ const SettingsPage: React.FC = () => {
               </div>
               <div className="flex flex-col gap-3">
                 <div className="flex gap-2">
-                  <input className="flex-1 rounded-lg border-[#dbe0e6] dark:border-gray-700 dark:bg-gray-800 h-11 text-sm" placeholder="Type keyword and press Enter..." />
-                  <button className="h-11 px-4 bg-[#f0f2f4] dark:bg-gray-800 rounded-lg text-sm font-bold">Add</button>
+                  <input
+                    className="flex-1 rounded-lg border-[#dbe0e6] dark:border-gray-700 dark:bg-gray-800 h-11 px-4 text-sm"
+                    placeholder="Type keyword and press Enter..."
+                    value={newKeyword}
+                    onChange={(e) => setNewKeyword(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && addKeyword()}
+                  />
+                  <button onClick={addKeyword} className="h-11 px-4 bg-[#f0f2f4] dark:bg-gray-800 rounded-lg text-sm font-bold hover:bg-gray-200 transition-colors">Add</button>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {['subasta', 'alquiler', 'embargo'].map(word => (
+                  {keywords.map(word => (
                     <span key={word} className="inline-flex items-center gap-1 px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-medium">
-                      {word} <button className="material-symbols-outlined text-xs">close</button>
+                      {word} <button onClick={() => removeKeyword(word)} className="material-symbols-outlined text-xs hover:text-danger">close</button>
                     </span>
                   ))}
                 </div>
@@ -130,7 +163,7 @@ const SettingsPage: React.FC = () => {
                 <button className="text-primary text-sm font-bold">+ New</button>
               </div>
               <div className="flex flex-col gap-4">
-                <div className="p-4 rounded-lg border border-[#dbe0e6] dark:border-gray-800 flex flex-col gap-3">
+                <div className="p-4 rounded-lg border border-[#dbe0e6] dark:border-gray-800 flex flex-col gap-3 group">
                   <div className="flex justify-between items-start">
                     <div>
                       <h4 className="text-sm font-bold">Madrid Daily Scan</h4>
@@ -138,7 +171,7 @@ const SettingsPage: React.FC = () => {
                     </div>
                     <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-700 uppercase">Active</span>
                   </div>
-                  <button className="w-full mt-2 py-2 bg-primary/5 text-primary rounded-lg text-sm font-bold border-2 border-dashed border-primary/20">Run Manual Now</button>
+                  <button className="w-full mt-2 py-2 bg-primary/5 text-primary rounded-lg text-sm font-bold border-2 border-dashed border-primary/20 group-hover:bg-primary/10 transition-colors">Run Manual Now</button>
                 </div>
               </div>
             </section>

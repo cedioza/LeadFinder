@@ -1,9 +1,11 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
 const AnalyticsPage: React.FC = () => {
+  const [range, setRange] = useState('Last 7 Days');
   const trendData = [
+    // ... (rest of data remains same, just adding state)
     { name: 'Mon', leads: 40 },
     { name: 'Tue', leads: 65 },
     { name: 'Wed', leads: 55 },
@@ -64,10 +66,10 @@ const AnalyticsPage: React.FC = () => {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={trendData}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#6b7280', fontSize: 12}} dy={10} />
-                <YAxis axisLine={false} tickLine={false} tick={{fill: '#6b7280', fontSize: 12}} />
-                <Tooltip 
-                  cursor={{fill: '#f3f4f6'}}
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6b7280', fontSize: 12 }} dy={10} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6b7280', fontSize: 12 }} />
+                <Tooltip
+                  cursor={{ fill: '#f3f4f6' }}
                   contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                 />
                 <Bar dataKey="leads" fill="#137fec" radius={[4, 4, 0, 0]} barSize={40} />
@@ -83,7 +85,7 @@ const AnalyticsPage: React.FC = () => {
               <div key={n.name} className="space-y-2">
                 <div className="flex justify-between text-sm"><span className="font-medium">{n.name}</span><span>{n.count}</span></div>
                 <div className="w-full h-2 bg-[#f0f2f4] dark:bg-[#101922] rounded-full overflow-hidden">
-                  <div className="bg-primary h-full transition-all duration-1000" style={{width: `${n.percent}%`}} />
+                  <div className="bg-primary h-full transition-all duration-1000" style={{ width: `${n.percent}%` }} />
                 </div>
               </div>
             ))}
