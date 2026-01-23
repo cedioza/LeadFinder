@@ -1,0 +1,9 @@
+{
+  "name": "Real Estate Radar AI",
+  "description": "An AI-powered real estate lead generation and management platform for private seller listings (FSBO), featuring automated scraping, pipeline tracking, and market analytics.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
