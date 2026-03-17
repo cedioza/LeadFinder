@@ -32,7 +32,8 @@ aptPkgs = [
   "libxtst6", 
   "libxss1",
   "fonts-liberation",
-  "python3"
+  "python3",
+  "build-essential"
 ]
 
 [phases.install]
