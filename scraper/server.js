@@ -86,8 +86,8 @@ app.post('/api/contact/telegram', async (req, res) => {
         return res.status(400).json({ error: 'propertyId and message are required' });
     }
 
-    const TELEGRAM_BOT_TOKEN = '8697484424:AAEJr42MKVEou3GLyJuxQtOo-6wRLT-Ajmw';
-    const TELEGRAM_CHAT_ID = '1234162721';
+    const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+    const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
     try {
         const telegramUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
@@ -140,7 +140,7 @@ app.post('/api/contact/generate-template', async (req, res) => {
         return res.status(400).json({ error: 'propertyData is required' });
     }
 
-    const MISTRAL_API_KEY = '9iA13GPrsECvuCGzbrsuWf1P5ssL3wHO';
+    const MISTRAL_API_KEY = process.env.MISTRAL_API_KEY;
 
     const prompt = `Eres un agente inmobiliario experto y persuasivo. Escribe un mensaje corto (máximo 4 párrafos cortos) de contacto inicial por WhatsApp o texto para el propietario de la siguiente vivienda.
 Tu objetivo es captar al cliente ofreciendo tus servicios para ayudarle a vender la propiedad más rápido y a mejor precio, de forma profesional y amable. No seas demasiado agresivo.
