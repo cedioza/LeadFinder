@@ -1,10 +1,9 @@
 [phases.setup]
 aptPkgs = [
   "chromium", 
-  "libgconf-2-4", 
   "libatk-bridge2.0-0", 
   "libatk1.0-0", 
-  "libasound2", 
+  "libasound2t64", 
   "libcups2", 
   "libdbus-1-3", 
   "libexpat1", 
@@ -31,6 +30,7 @@ aptPkgs = [
   "libxrender1", 
   "libxshmfence1", 
   "libxtst6", 
+  "libxss1",
   "fonts-liberation"
 ]
 
