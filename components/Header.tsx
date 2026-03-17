@@ -45,6 +45,12 @@ const Header: React.FC = () => {
               Analytics
             </Link>
             <Link
+              to="/fotocasa"
+              className={`text-sm font-medium hover:text-primary transition-colors ${isActive('/fotocasa') ? 'text-primary' : ''}`}
+            >
+              Fotocasa
+            </Link>
+            <Link
               to="/settings"
               className={`text-sm font-medium hover:text-primary transition-colors ${isActive('/settings') ? 'text-primary' : ''}`}
             >

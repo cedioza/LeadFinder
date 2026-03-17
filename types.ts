@@ -10,8 +10,18 @@ export interface Property {
   baths: number;
   timeAgo: string;
   imageUrl: string;
+  images?: string[];
   badge?: string;
   source?: string;
+  description?: string;
+  url?: string;
+  phone?: string;
+  street?: string;
+  zipCode?: string;
+  floor?: string;
+  antiquity?: string;
+  conservationStatus?: string;
+  propertyType?: string;
   analysis?: {
     urgency: string;
     reason: string;

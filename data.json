@@ -1,0 +1,873 @@
+{
+    "totalItems": 17016,
+    "page": {
+        "number": 1,
+        "size": 30
+    },
+    "items": [
+        {
+            "id": "1_187102743",
+            "propertyId": "187102743",
+            "transactionType": "1",
+            "promotionId": null,
+            "propertyType": "2",
+            "propertySubtype": "1",
+            "purchaseType": "2",
+            "conservationStatus": "3",
+            "surface": 141,
+            "rooms": 3,
+            "baths": 2,
+            "addressVisibilityMode": "2",
+            "zipCode": "46005",
+            "zone": "",
+            "street": "AVENIDA REINO DE VALENCIA",
+            "streetType": null,
+            "number": null,
+            "orientation": null,
+            "floor": "8",
+            "antiquity": "8",
+            "hotWater": null,
+            "description": "Esta encantadora propiedad ubicada en el antiguo reino, en una privilegiada zona del ensanche, combina historia y confort en un solo lugar. Cuenta con tres habitaciones espaciosas, perfectas para toda la familia, y dos baños completos que ofrecen comodidad y funcionalidad. La cocina y el comedor están diseñados para disfrutar de momentos agradables y convivencias. Además, la vivienda está equipada con aire acondicionado por splits, asegurando un ambiente fresco en cualquier época del año. Un detalle muy especial son las molduras originales en los techos, que conservan el carácter y la belleza clásica del inmueble, brindando un toque de elegancia y autenticidad. ¡Una oportunidad única para vivir en un lugar lleno de historia y confort!\nUbicado en el corazón del Ensanche, a tan solo unos minutos andando de los jardines del Turia, perfecto para un paseo familiar y para practicar todo tipo de deportes. Se trata de una zona céntrica de la ciudad donde encontraremos las mejores tiendas, cines, teatros y restaurantes. Fácil acceso con transporte público. No dude en ponerse en contacto con nosotros, estaremos encantados de atenderle.",
+            "agencyReference": "I-030OW5-W-030OW5",
+            "phone": "+34963517897",
+            "alterDate": "2026-02-25T12:04:17.210",
+            "publicationDate": "2025-07-18T14:02:19.727",
+            "bumpDate": null,
+            "classifiedVerySimilarToOtherInTheSamePromotion": false,
+            "location": {
+                "countryId": "724",
+                "countryName": "España",
+                "level1Id": "19",
+                "level1Name": "Comunitat Valenciana",
+                "level2Id": "46",
+                "level2Name": "Valencia",
+                "level3Id": "358",
+                "level3Name": "Valencia, Zona de ",
+                "level4Id": null,
+                "level4Name": null,
+                "level5Id": "46250",
+                "level5Name": " Valencia Capital",
+                "level6Id": null,
+                "level6Name": null,
+                "level7Id": "1763",
+                "level7Name": "L'Eixample",
+                "level8Id": "554",
+                "level8Name": "Russafa",
+                "latitude": "39.46273452148583",
+                "longitude": "-0.36361189168237934"
+            },
+            "energyCertificate": null,
+            "agency": {
+                "id": "9202759469538",
+                "publisherId": "809dbaef-a28a-4a7f-9011-ea337c5bf487",
+                "logo": "https://static.fotocasa.es/images/client/809dbaef-a28a-4a7f-9011-ea337c5bf487/20250514090201?rule=original",
+                "name": "EV MMC SPAIN ,S.L.U",
+                "alias": "Engel & Völkers València",
+                "type": "professional",
+                "isBank": false,
+                "urls": [
+                    {
+                        "language": "es_ES",
+                        "value": "/inmobiliarias/engel-volkers-valencia-9202759469538"
+                    },
+                    {
+                        "language": "ca_ES",
+                        "value": "/ca/immobiliaries/engel-volkers-valencia-9202759469538"
+                    },
+                    {
+                        "language": "de_DE",
+                        "value": "/de/immobilienagentur/engel-volkers-valencia-9202759469538"
+                    },
+                    {
+                        "language": "en_US",
+                        "value": "/en/real-estate-agencies/engel-volkers-valencia-9202759469538"
+                    }
+                ],
+                "brandInfo": {
+                    "barColor": "#F03A4E",
+                    "textColor": "#FFFFFF",
+                    "logo": null
+                }
+            },
+            "transaction": {
+                "type": "SALE",
+                "price": 695000,
+                "priceDrop": null
+            },
+            "features": [
+                {
+                    "id": "1"
+                },
+                {
+                    "id": "2"
+                },
+                {
+                    "id": "3"
+                },
+                {
+                    "id": "13"
+                },
+                {
+                    "id": "16"
+                },
+                {
+                    "id": "18"
+                },
+                {
+                    "id": "130"
+                }
+            ],
+            "multimedia": [
+                {
+                    "url": "https://static.fotocasa.es/images/ads/fd6b75d0-7960-4da9-99bb-49a6d574bb22?rule=original",
+                    "type": "2",
+                    "position": 1,
+                    "classification": "exterior"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/053c13f9-cf7d-47b5-a017-8acee8ab4868?rule=original",
+                    "type": "2",
+                    "position": 2,
+                    "classification": "dining room"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/4aa81914-2282-4a3e-9392-71d38d7f6274?rule=original",
+                    "type": "2",
+                    "position": 3,
+                    "classification": "exterior"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/20bef692-434c-45a5-adcd-1ec31e8582bb?rule=original",
+                    "type": "2",
+                    "position": 4,
+                    "classification": "dining room"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/ca359d79-ef12-481e-856a-134f22aea3a1?rule=original",
+                    "type": "2",
+                    "position": 5,
+                    "classification": "living room"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/c1f66043-55e8-4166-bf52-bde6511588c4?rule=original",
+                    "type": "2",
+                    "position": 6,
+                    "classification": "living room"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/0c00efd4-13db-412a-8632-7a1bfdd3baf1?rule=original",
+                    "type": "2",
+                    "position": 7,
+                    "classification": "dining room"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/d3673d7b-b3e4-468c-b671-98f3c320fb31?rule=original",
+                    "type": "2",
+                    "position": 8,
+                    "classification": "exterior"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/8909d4e7-6fcf-4f6f-8692-e49730b753d5?rule=original",
+                    "type": "2",
+                    "position": 9,
+                    "classification": "other"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/5b0c9f4e-e41a-4470-ab84-a138d62c20d3?rule=original",
+                    "type": "2",
+                    "position": 10,
+                    "classification": "kitchen"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/6e39bad7-790b-46cf-bb18-0a2869dc2a80?rule=original",
+                    "type": "2",
+                    "position": 11,
+                    "classification": "other"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/7e02f055-25ab-4fe9-88fc-c44ca8e54edf?rule=original",
+                    "type": "2",
+                    "position": 12,
+                    "classification": "other"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/b2035f3f-52d7-4ce0-a7d8-3de78a386725?rule=original",
+                    "type": "2",
+                    "position": 13,
+                    "classification": "other"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/9d5af8bd-cb0c-45f5-8f35-1baeae4f6de7?rule=original",
+                    "type": "2",
+                    "position": 14,
+                    "classification": "other"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/a3b44699-9d28-41e6-be54-defc12615895?rule=original",
+                    "type": "2",
+                    "position": 15,
+                    "classification": "bathroom"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/4d58d290-4bd7-4cf8-9453-5efc9cd9512c?rule=original",
+                    "type": "2",
+                    "position": 16,
+                    "classification": "other"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/eb7968d1-27bc-460c-874d-c6dda6d7ae7a?rule=original",
+                    "type": "2",
+                    "position": 17,
+                    "classification": "bedroom"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/ae421414-25db-4c90-ac5e-e79b339e8ee8?rule=original",
+                    "type": "2",
+                    "position": 18,
+                    "classification": "bedroom"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/6fa86cbb-2037-44ca-bc65-d03b22c5381c?rule=original",
+                    "type": "2",
+                    "position": 19,
+                    "classification": "bedroom"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/a59cd875-53c3-44c8-b845-6cd7fdeeb36a?rule=original",
+                    "type": "2",
+                    "position": 20,
+                    "classification": "other"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/a063355a-93c1-4f88-bf70-b7d2013b27d8?rule=original",
+                    "type": "2",
+                    "position": 21,
+                    "classification": "bathroom"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/0a4a4fb3-c388-4a00-b82f-ef5341236265?rule=original",
+                    "type": "2",
+                    "position": 22,
+                    "classification": "kitchen"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/ed12fcd5-42c2-467b-b96f-91ce2e38b318?rule=original",
+                    "type": "2",
+                    "position": 23,
+                    "classification": "kitchen"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/5e15bef5-5be6-4461-b960-578f1a9281c9?rule=original",
+                    "type": "2",
+                    "position": 24,
+                    "classification": "other"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/548dda1f-7989-4988-bad2-9b21535cf21a?rule=original",
+                    "type": "2",
+                    "position": 25,
+                    "classification": "other"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/eea3dc80-7b40-4022-b064-8719f928553b?rule=original",
+                    "type": "2",
+                    "position": 26,
+                    "classification": "other"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/8d524450-f835-4561-a766-862131430b82?rule=original",
+                    "type": "2",
+                    "position": 27,
+                    "classification": "exterior"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/483c69b0-a5db-4fdf-8dc0-6d6711261051?rule=original",
+                    "type": "2",
+                    "position": 28,
+                    "classification": "exterior"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/701db4dc-2b3f-4011-bbe4-4df5feac7cdc?rule=original",
+                    "type": "2",
+                    "position": 29,
+                    "classification": "exterior"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/9591acaf-6c68-4e9f-988d-9f1bc50afb1a?rule=original",
+                    "type": "2",
+                    "position": 30,
+                    "classification": "exterior"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/ad8d1688-01b4-49ae-a9ab-d1d91baf2535?rule=original",
+                    "type": "2",
+                    "position": 31,
+                    "classification": "exterior"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/62dc675c-1592-40d1-a9dc-90cb84600fea?rule=original",
+                    "type": "2",
+                    "position": 32,
+                    "classification": "exterior"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/865ff9c7-4318-4286-a54f-f5ee9879a66d?rule=original",
+                    "type": "2",
+                    "position": 33,
+                    "classification": "exterior"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/2d7b99f1-6856-47e8-84fd-360b7928f6b5?rule=original",
+                    "type": "2",
+                    "position": 34,
+                    "classification": "exterior"
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/b1b507f7-d6f2-4fe8-a754-7adb499b0913?rule=original",
+                    "type": "2",
+                    "position": 35,
+                    "classification": "other"
+                },
+                {
+                    "url": "https://floorfy.com/tour/2418683?play=no",
+                    "type": "12",
+                    "position": 36,
+                    "classification": null
+                }
+            ],
+            "products": [
+                {
+                    "id": "229"
+                },
+                {
+                    "id": "161"
+                },
+                {
+                    "id": "151"
+                },
+                {
+                    "id": "151"
+                },
+                {
+                    "id": "151"
+                },
+                {
+                    "id": "151"
+                }
+            ],
+            "productsScoring": 5341,
+            "scoring": 77,
+            "leadSaturation": null,
+            "contracts": [
+                {
+                    "productId": "7"
+                },
+                {
+                    "productId": "8"
+                },
+                {
+                    "productId": "107"
+                },
+                {
+                    "productId": "110"
+                },
+                {
+                    "productId": "129"
+                },
+                {
+                    "productId": "152"
+                },
+                {
+                    "productId": "160"
+                },
+                {
+                    "productId": "165"
+                },
+                {
+                    "productId": "173"
+                },
+                {
+                    "productId": "174"
+                },
+                {
+                    "productId": "176"
+                },
+                {
+                    "productId": "183"
+                },
+                {
+                    "productId": "185"
+                },
+                {
+                    "productId": "192"
+                },
+                {
+                    "productId": "198"
+                },
+                {
+                    "productId": "199"
+                },
+                {
+                    "productId": "200"
+                },
+                {
+                    "productId": "202"
+                },
+                {
+                    "productId": "203"
+                },
+                {
+                    "productId": "204"
+                },
+                {
+                    "productId": "206"
+                },
+                {
+                    "productId": "208"
+                },
+                {
+                    "productId": "212"
+                },
+                {
+                    "productId": "217"
+                },
+                {
+                    "productId": "225"
+                },
+                {
+                    "productId": "226"
+                },
+                {
+                    "productId": "227"
+                },
+                {
+                    "productId": "228"
+                },
+                {
+                    "productId": "230"
+                },
+                {
+                    "productId": "231"
+                },
+                {
+                    "productId": "232"
+                }
+            ],
+            "uris": [
+                {
+                    "language": "es_ES",
+                    "value": "/es/comprar/vivienda/valencia-capital/aire-acondicionado-calefaccion-ascensor-patio-no-amueblado/187102743/d"
+                },
+                {
+                    "language": "en_US",
+                    "value": "/en/buy/home/valencia-capital/air-conditioning-heating-lift-patio-not-furnished/187102743/d"
+                },
+                {
+                    "language": "ca_ES",
+                    "value": "/ca/comprar/vivenda/valencia-capital/aire-condicionat-calefaccio-ascensor-pati-no-moblat/187102743/d"
+                },
+                {
+                    "language": "de_DE",
+                    "value": "/de/kaufen/wohnimmobilie/valencia-capital/aire-acondicionado-heizung-fahrstuhl-innenhof-no-amueblado/187102743/d"
+                }
+            ],
+            "excludedSearches": [],
+            "externalContactUrl": null,
+            "realEstateAdId": "221a303b-2a06-4c4f-a0da-0a200b4033cb",
+            "hasOnlineGuidedTour": false,
+            "promotion": null,
+            "hasSubsidies": false,
+            "hasMicrositeAdvanceVisibility": false,
+            "hasPhotos": true,
+            "hasVideos": false,
+            "agencyIsBank": false,
+            "photosCount": 35,
+            "floorType": "INTERMEDIATE_FLOOR",
+            "isTop": true,
+            "isPhotoReport": false,
+            "hasOrientation": false,
+            "favorite": null,
+            "isMainTypology": false,
+            "isExternalContact": false,
+            "dynamicFeatures": [
+                "IS_EXTERIOR"
+            ]
+        },
+        {
+            "id": "1_187118052",
+            "propertyId": "187118052",
+            "transactionType": "1",
+            "promotionId": null,
+            "propertyType": "2",
+            "propertySubtype": "1",
+            "purchaseType": "2",
+            "conservationStatus": "3",
+            "surface": 109,
+            "rooms": 3,
+            "baths": 2,
+            "addressVisibilityMode": "2",
+            "zipCode": "46011",
+            "zone": "",
+            "street": "Doctor Juan José Domine",
+            "streetType": null,
+            "number": null,
+            "orientation": null,
+            "floor": "11",
+            "antiquity": "7",
+            "hotWater": null,
+            "description": "Luz, amplitud y vistas despejadas junto a la Marina de Valencia\r\n\r\nTe presentamos esta magnífica vivienda ubicada en una de las zonas con más proyección y encanto de Valencia, junto al Puerto y la Marina, a pocos minutos del mar. Un entorno tranquilo, agradable y lleno de vida, rodeado de comercios de barrio, supermercados, colegios, zonas verdes, transporte público y todos los servicios necesarios para el día a día.\r\n\r\nDesde el primer momento, la vivienda transmite una sensación especial gracias a su extraordinaria luminosidad y a sus vistas abiertas, que aportan amplitud y bienestar a cada estancia.\r\n\r\nEl corazón de la casa es su salón amplio y acogedor, un espacio perfecto tanto para el descanso como para compartir momentos en familia o con amigos. Desde aquí se accede a un balcón fabuloso, ideal para desayunar al sol, leer con tranquilidad o simplemente disfrutar del aire libre.\r\n\r\nLa vivienda dispone de tres dormitorios bien proporcionados, todos con buena entrada de luz natural. El dormitorio principal cuenta con baño en suite, aportando comodidad e independencia. Las otras habitaciones son versátiles y perfectas como dormitorios infantiles, juveniles, despacho o habitación de invitados.\r\n\r\nLa cocina es independiente y funcional, con espacio de almacenaje y zona de trabajo cómoda, además de contar con galería, un desahogo imprescindible para lavandería y almacenaje adicional.\r\n\r\nSu distribución es muy equilibrada y práctica, diferenciando claramente la zona de día y la de descanso, lo que la convierte en una vivienda cómoda para el día a día y muy agradable para vivir durante todo el año.\r\n\r\nLa ubicación es, sin duda, uno de sus grandes atractivos: vivir junto a la Marina de Valencia significa disfrutar de paseos junto al mar, oferta gastronómica, actividades deportivas y un ambiente único, combinando la tranquilidad residencial con la cercanía al centro de la ciudad.\r\n\r\nA escasos minutos de la Playa de Las Arenas, con excelente conexión mediante transporte público y fácil acceso a las principales vías de la ciudad.\r\n\r\nUna vivienda luminosa, con buena energía y en una zona con carácter, perfecta tanto como residencia habitual como inversión en una de las áreas más demandadas de Valencia.\r\n\r\nLauria Inmobiliaria\r\nDesde 1986 al servicio de nuestros clientes.\r\nSeriedad y confianza en cada gestión inmobiliaria.",
+            "agencyReference": "264149",
+            "phone": "+34963509287",
+            "alterDate": "2026-02-26T18:08:57.557",
+            "publicationDate": "2025-07-21T12:11:27.437",
+            "bumpDate": null,
+            "classifiedVerySimilarToOtherInTheSamePromotion": false,
+            "location": {
+                "countryId": "724",
+                "countryName": "España",
+                "level1Id": "19",
+                "level1Name": "Comunitat Valenciana",
+                "level2Id": "46",
+                "level2Name": "Valencia",
+                "level3Id": "358",
+                "level3Name": "Valencia, Zona de ",
+                "level4Id": null,
+                "level4Name": null,
+                "level5Id": "46250",
+                "level5Name": " Valencia Capital",
+                "level6Id": null,
+                "level6Name": null,
+                "level7Id": "1757",
+                "level7Name": "Poblats Marítims",
+                "level8Id": "529",
+                "level8Name": "El Grau",
+                "latitude": "39.46063473053834",
+                "longitude": "-0.33310257222030043"
+            },
+            "energyCertificate": null,
+            "agency": {
+                "id": "900100000435",
+                "publisherId": "9d4a5f5d-19e4-4638-9152-13024c9cb9da",
+                "logo": "https://static.fotocasa.es/images/client/9d4a5f5d-19e4-4638-9152-13024c9cb9da/20251002085742?rule=original",
+                "name": "INMOBILIARIA LAURIA",
+                "alias": "INMOBILIARIA LAURIA",
+                "type": "professional",
+                "isBank": false,
+                "urls": [
+                    {
+                        "language": "es_ES",
+                        "value": "/inmobiliarias/inmobiliaria-lauria-900100000435"
+                    },
+                    {
+                        "language": "ca_ES",
+                        "value": "/ca/immobiliaries/inmobiliaria-lauria-900100000435"
+                    },
+                    {
+                        "language": "de_DE",
+                        "value": "/de/immobilienagentur/inmobiliaria-lauria-900100000435"
+                    },
+                    {
+                        "language": "en_US",
+                        "value": "/en/real-estate-agencies/inmobiliaria-lauria-900100000435"
+                    }
+                ],
+                "brandInfo": {
+                    "barColor": "#FF7B2A",
+                    "textColor": "#FFFFFF",
+                    "logo": null
+                }
+            },
+            "transaction": {
+                "type": "SALE",
+                "price": 398000,
+                "priceDrop": 52000
+            },
+            "features": [
+                {
+                    "id": "1"
+                },
+                {
+                    "id": "2"
+                },
+                {
+                    "id": "3"
+                },
+                {
+                    "id": "10"
+                },
+                {
+                    "id": "13"
+                },
+                {
+                    "id": "32"
+                },
+                {
+                    "id": "130"
+                }
+            ],
+            "multimedia": [
+                {
+                    "url": "https://static.fotocasa.es/images/ads/612ed331-f24c-4d69-8ead-157b3d549344?rule=original",
+                    "type": "2",
+                    "position": 1,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/5f952667-4330-42b7-9fa2-dc87425a2ca4?rule=original",
+                    "type": "2",
+                    "position": 2,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/1869844b-a796-4f54-816b-0234d85d802d?rule=original",
+                    "type": "2",
+                    "position": 3,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/7b88e096-29a4-44bc-be6f-8c53a7e1a7eb?rule=original",
+                    "type": "2",
+                    "position": 4,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/c9bd8f09-5c73-4e78-8041-3799db1fc3ea?rule=original",
+                    "type": "2",
+                    "position": 5,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/23920a2c-50cd-4a42-8802-2ae2e6b51208?rule=original",
+                    "type": "2",
+                    "position": 6,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/d52f12d9-17e1-4baf-91db-3f5e54b95d34?rule=original",
+                    "type": "2",
+                    "position": 7,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/c447310b-b642-45a5-8715-5dabcb71785b?rule=original",
+                    "type": "2",
+                    "position": 8,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/8ea9490b-9611-4b98-ab39-f8f5415e4b6b?rule=original",
+                    "type": "2",
+                    "position": 9,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/ecb4efe3-962b-46f8-b8c3-49b12c8ecf1a?rule=original",
+                    "type": "2",
+                    "position": 10,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/8801c120-8143-4bf5-8c22-116188df85b3?rule=original",
+                    "type": "2",
+                    "position": 11,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/915a0a90-ec6e-446a-af91-bb6d88e73841?rule=original",
+                    "type": "2",
+                    "position": 12,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/505bbd0b-a29c-4183-9022-aae9e8630807?rule=original",
+                    "type": "2",
+                    "position": 13,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/36832af4-752c-4abb-9ea2-08b0687b06f8?rule=original",
+                    "type": "2",
+                    "position": 14,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/641917e7-cbdc-43ce-a207-0a4d045f3a81?rule=original",
+                    "type": "2",
+                    "position": 15,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/c16c9319-4563-4e79-8439-e5d61f0978a2?rule=original",
+                    "type": "2",
+                    "position": 16,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/bf53854a-99a9-4f46-a0f6-916b7dc3db41?rule=original",
+                    "type": "2",
+                    "position": 17,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/1b05d511-ce43-4d6e-85a5-033d85004d77?rule=original",
+                    "type": "2",
+                    "position": 18,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/23a16ee9-0a91-44b6-9f44-74471caa3954?rule=original",
+                    "type": "2",
+                    "position": 19,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/94eb4243-c3cb-4459-8fc5-c9832110d897?rule=original",
+                    "type": "2",
+                    "position": 20,
+                    "classification": null
+                },
+                {
+                    "url": "https://static.fotocasa.es/images/ads/38602d06-f861-4e44-8c23-333ed239bc6e?rule=original",
+                    "type": "2",
+                    "position": 21,
+                    "classification": "other"
+                },
+                {
+                    "url": "https://static.fotocasa.es/statics/ads/768a4167-ba09-487d-98bf-a9055c137110?rule=original",
+                    "type": "6",
+                    "position": 22,
+                    "classification": null
+                }
+            ],
+            "products": [
+                {
+                    "id": "161"
+                },
+                {
+                    "id": "151"
+                },
+                {
+                    "id": "151"
+                },
+                {
+                    "id": "151"
+                },
+                {
+                    "id": "151"
+                }
+            ],
+            "productsScoring": 5341,
+            "scoring": 72,
+            "leadSaturation": null,
+            "contracts": [
+                {
+                    "productId": "7"
+                },
+                {
+                    "productId": "107"
+                },
+                {
+                    "productId": "110"
+                },
+                {
+                    "productId": "129"
+                },
+                {
+                    "productId": "152"
+                },
+                {
+                    "productId": "160"
+                },
+                {
+                    "productId": "165"
+                },
+                {
+                    "productId": "174"
+                },
+                {
+                    "productId": "176"
+                },
+                {
+                    "productId": "183"
+                },
+                {
+                    "productId": "192"
+                },
+                {
+                    "productId": "199"
+                },
+                {
+                    "productId": "200"
+                },
+                {
+                    "productId": "202"
+                },
+                {
+                    "productId": "203"
+                },
+                {
+                    "productId": "204"
+                },
+                {
+                    "productId": "207"
+                },
+                {
+                    "productId": "208"
+                },
+                {
+                    "productId": "212"
+                },
+                {
+                    "productId": "228"
+                },
+                {
+                    "productId": "230"
+                },
+                {
+                    "productId": "231"
+                }
+            ],
+            "uris": [
+                {
+                    "language": "es_ES",
+                    "value": "/es/comprar/vivienda/valencia-capital/aire-acondicionado-calefaccion-terraza-ascensor-no-amueblado/187118052/d"
+                },
+                {
+                    "language": "en_US",
+                    "value": "/en/buy/home/valencia-capital/air-conditioning-heating-terrace-lift-not-furnished/187118052/d"
+                },
+                {
+                    "language": "ca_ES",
+                    "value": "/ca/comprar/vivenda/valencia-capital/aire-condicionat-calefaccio-terrassa-ascensor-no-moblat/187118052/d"
+                },
+                {
+                    "language": "de_DE",
+                    "value": "/de/kaufen/wohnimmobilie/valencia-capital/aire-acondicionado-heizung-terrasse-fahrstuhl-no-amueblado/187118052/d"
+                }
+            ],
+            "excludedSearches": [],
+            "externalContactUrl": null,
+            "realEstateAdId": "1556d81a-2cdb-40c9-bcb1-96c2fc5b822e",
+            "hasOnlineGuidedTour": false,
+            "promotion": null,
+            "hasSubsidies": false,
+            "hasMicrositeAdvanceVisibility": false,
+            "hasPhotos": true,
+            "hasVideos": true,
+            "agencyIsBank": false,
+            "photosCount": 21,
+            "floorType": "INTERMEDIATE_FLOOR",
+            "isTop": true,
+            "isPhotoReport": false,
+            "hasOrientation": false,
+            "favorite": null,
+            "isMainTypology": false,
+            "isExternalContact": false,
+            "dynamicFeatures": [
+                "HAS_VIEW_TO_BEACH",
+                "IS_ON_SEAFRONT",
+                "IS_EXTERIOR"
+            ]
+        }
+    ]
+}

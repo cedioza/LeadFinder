@@ -169,9 +169,47 @@ const SettingsPage: React.FC = () => {
                       <h4 className="text-sm font-bold">Madrid Daily Scan</h4>
                       <p className="text-xs text-[#617589]">Every 12 hours</p>
                     </div>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-700 uppercase">Active</span>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 uppercase">Disabled</span>
                   </div>
-                  <button className="w-full mt-2 py-2 bg-primary/5 text-primary rounded-lg text-sm font-bold border-2 border-dashed border-primary/20 group-hover:bg-primary/10 transition-colors">Run Manual Now</button>
+                  <button disabled className="w-full mt-2 py-2 bg-gray-100 text-gray-400 rounded-lg text-sm font-bold border-2 border-dashed border-gray-200 cursor-not-allowed">Cron Disabled — Use Manual Buttons</button>
+                </div>
+
+                {/* Wallapop Image Enrichment */}
+                <div className="p-4 rounded-lg border-2 border-teal-200 dark:border-teal-800 bg-teal-50/50 dark:bg-teal-900/20 flex flex-col gap-3 group">
+                  <div className="flex justify-between items-start">
+                    <div className="flex items-center gap-2">
+                      <span className="material-symbols-outlined text-teal-600">photo_library</span>
+                      <div>
+                        <h4 className="text-sm font-bold text-teal-800 dark:text-teal-300">Enrich Wallapop Images</h4>
+                        <p className="text-xs text-[#617589]">Visit each Wallapop listing URL and extract full carousel images</p>
+                      </div>
+                    </div>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-700 uppercase">Manual</span>
+                  </div>
+                  <p className="text-xs text-[#617589]">Uses headless browser (Puppeteer) to open each property page and capture all gallery images. Progress is logged in the server console.</p>
+                  <button
+                    id="enrich-wallapop-btn"
+                    onClick={async () => {
+                      const btn = document.getElementById('enrich-wallapop-btn');
+                      if (btn) {
+                        btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-lg align-middle mr-1">sync</span> Enriching Images...';
+                        (btn as HTMLButtonElement).disabled = true;
+                      }
+                      try {
+                        const res = await fetch('/api/enrich/wallapop', { method: 'POST' });
+                        const data = await res.json();
+                        if (btn) btn.innerHTML = `<span class="material-symbols-outlined text-lg align-middle mr-1">check_circle</span> Done! ${data.enriched || 0} enriched`;
+                      } catch (e) {
+                        console.error(e);
+                        if (btn) btn.innerHTML = '<span class="material-symbols-outlined text-lg align-middle mr-1">error</span> Failed';
+                      } finally {
+                        if (btn) (btn as HTMLButtonElement).disabled = false;
+                      }
+                    }}
+                    className="w-full mt-2 py-3 bg-teal-500 hover:bg-teal-600 text-white rounded-lg text-sm font-bold transition-colors shadow-md"
+                  >
+                    <span className="material-symbols-outlined text-lg align-middle mr-1">rocket_launch</span> Run Image Enrichment
+                  </button>
                 </div>
               </div>
             </section>

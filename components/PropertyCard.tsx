@@ -34,6 +34,11 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property, layout = 'vertica
                 {property.badge}
               </span>
             )}
+            {property.source && (
+              <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider ${property.source === 'Fotocasa' ? 'bg-blue-600 text-white' : 'bg-green-500 text-white'}`}>
+                {property.source}
+              </span>
+            )}
           </div>
         </Link>
 
@@ -53,8 +58,8 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property, layout = 'vertica
               <span>{property.beds}</span>
             </div>
             <div className="flex items-center gap-1">
-              <span className="material-symbols-outlined text-base">schedule</span>
-              <span>{property.timeAgo}</span>
+              <span className="material-symbols-outlined text-base">shower</span>
+              <span>{property.baths}</span>
             </div>
           </div>
 
@@ -118,7 +123,7 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property, layout = 'vertica
             </span>
           )}
           {property.source && (
-            <span className="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">
+            <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider ${property.source === 'Fotocasa' ? 'bg-blue-600 text-white' : 'bg-green-500 text-white'}`}>
               {property.source}
             </span>
           )}
@@ -157,8 +162,8 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property, layout = 'vertica
             <span>{property.beds}</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className="material-symbols-outlined text-lg">schedule</span>
-            <span>{property.timeAgo}</span>
+            <span className="material-symbols-outlined text-lg">shower</span>
+            <span>{property.baths}</span>
           </div>
         </div>
 

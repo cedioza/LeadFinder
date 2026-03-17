@@ -1,0 +1,21 @@
+{
+  "name": "scraper",
+  "version": "1.0.0",
+  "description": "Scraper for Wallapop Real Estate",
+  "main": "cron.js",
+  "type": "module",
+  "scripts": {
+    "start": "node cron.js",
+    "scrape": "node scraper.js"
+  },
+  "dependencies": {
+    "apify-client": "^2.11.0",
+    "better-sqlite3": "^12.6.2",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.7",
+    "express": "^5.2.1",
+    "node-cron": "^3.0.3",
+    "puppeteer": "^24.37.5",
+    "request": "^2.88.2"
+  }
+}

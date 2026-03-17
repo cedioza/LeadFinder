@@ -1,11 +1,13 @@
 
-import React, { createContext, useState, useContext, ReactNode } from 'react';
+import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import LeadsPage from './pages/LeadsPage';
 import PropertyDetailPage from './pages/PropertyDetailPage';
 import PipelinePage from './pages/PipelinePage';
 import AnalyticsPage from './pages/AnalyticsPage';
 import SettingsPage from './pages/SettingsPage';
+import FotocasaPage from './pages/FotocasaPage';
+import ContactLeadPage from './pages/ContactLeadPage';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import { Property, Lead, LeadStatus } from './types';
@@ -31,6 +33,38 @@ export const useLeads = () => {
 const App: React.FC = () => {
   const [properties, setProperties] = useState<Property[]>(MOCK_PROPERTIES);
   const [leads, setLeads] = useState<Lead[]>(MOCK_LEADS);
+
+  useEffect(() => {
+    fetch('/api/properties')
+      .then(res => res.json())
+      .then(data => {
+        const mappedProperties: Property[] = data.map((item: any) => ({
+          id: item.id,
+          title: item.title,
+          location: item.location,
+          price: item.price !== null ? item.price : 0,
+          aiEstimate: item.price !== null ? Math.round(item.price * 1.05) : 0,
+          sqft: item.sqft !== null ? item.sqft : 0,
+          beds: item.beds !== null ? item.beds : 0,
+          baths: item.baths !== null ? item.baths : 0,
+          timeAgo: new Date(item.date_scraped).toLocaleDateString(),
+          imageUrl: item.image_url || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80',
+          images: item.images ? JSON.parse(item.images) : [],
+          source: item.source || 'Wallapop',
+          description: item.description || '',
+          url: item.url || '',
+          phone: item.phone || null,
+          street: item.street || null,
+          zipCode: item.zipCode || null,
+          floor: item.floor || null,
+          antiquity: item.antiquity || null,
+          conservationStatus: item.conservationStatus || null,
+          propertyType: item.propertyType || null,
+        }));
+        setProperties(mappedProperties);
+      })
+      .catch(err => console.error("Failed to load properties:", err));
+  }, []);
 
   const interestProperty = (id: string) => {
     const property = properties.find(p => p.id === id);
@@ -74,6 +108,8 @@ const App: React.FC = () => {
               <Route path="/property/:id" element={<PropertyDetailPage />} />
               <Route path="/pipeline" element={<PipelinePage />} />
               <Route path="/analytics" element={<AnalyticsPage />} />
+              <Route path="/fotocasa" element={<FotocasaPage />} />
+              <Route path="/contact/:id" element={<ContactLeadPage />} />
               <Route path="/settings" element={<SettingsPage />} />
             </Routes>
           </main>
