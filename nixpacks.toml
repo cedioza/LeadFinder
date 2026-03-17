@@ -31,7 +31,8 @@ aptPkgs = [
   "libxshmfence1", 
   "libxtst6", 
   "libxss1",
-  "fonts-liberation"
+  "fonts-liberation",
+  "python3"
 ]
 
 [phases.install]
@@ -46,6 +47,7 @@ cmds = [
 ]
 
 [env]
+NIXPACKS_NODE_VERSION = "20"
 PUPPETEER_SKIP_CHROMIUM_DOWNLOAD = "true"
 PUPPETEER_EXECUTABLE_PATH = "/usr/bin/chromium"
 NODE_ENV = "production"
