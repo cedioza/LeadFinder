@@ -1,5 +1,4 @@
 [phases.setup]
-nixPkgs = ["nodejs_20"]
 aptPkgs = [
   "chromium", 
   "libgconf-2-4", 
