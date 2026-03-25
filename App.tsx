@@ -36,8 +36,8 @@ export const useLeads = () => {
 };
 
 const App: React.FC = () => {
-  const [properties, setProperties] = useState<Property[]>(MOCK_PROPERTIES);
-  const [leads, setLeads] = useState<Lead[]>(MOCK_LEADS);
+  const [properties, setProperties] = useState<Property[]>([]);
+  const [leads, setLeads] = useState<Lead[]>([]);
   const [selectedPropertyIds, setSelectedPropertyIds] = useState<string[]>([]);
 
   const toggleSelectProperty = (id: string) => {
