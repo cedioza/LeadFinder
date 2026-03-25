@@ -10,4 +10,5 @@ const db = new Database(dbPath);
 console.log('Cleaning database...');
 db.exec('DELETE FROM properties;');
 db.exec('DELETE FROM fotocasa_properties;');
+db.exec('DELETE FROM idealista_properties;');
 console.log('Database cleaned successfully.');

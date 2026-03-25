@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { LeadStatus } from '../types';
 import { useLeads } from '../App';
@@ -22,6 +21,7 @@ import {
 } from '@dnd-kit/sortable';
 import SortableLeadItem from '../components/SortableLeadItem';
 import { Lead } from '../types';
+import Header from '../components/Header';
 
 interface KanbanColumnProps {
   status: LeadStatus;
@@ -34,15 +34,15 @@ const KanbanColumn: React.FC<KanbanColumnProps> = ({ status, leads }) => {
   });
 
   return (
-    <div className="kanban-column flex flex-col gap-4 min-w-[300px]">
+    <div className="kanban-column flex flex-col gap-4 min-w-[320px] max-w-[320px]">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
-          <h3 className="font-bold text-sm uppercase tracking-wider text-[#617589]">{status}</h3>
-          <span className="bg-[#dbe0e6] dark:bg-slate-700 text-[#111418] dark:text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+          <h3 className="font-bold text-sm uppercase tracking-wider text-[#617589] dark:text-[#a9bad3]">{status.replace('_', ' ')}</h3>
+          <span className="bg-[#f0f2f4] dark:bg-[#111418] text-[#111418] dark:text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
             {leads.length}
           </span>
         </div>
-        <button className="text-[#617589] hover:text-primary">
+        <button className="text-[#617589] dark:text-[#a9bad3] hover:text-primary dark:hover:text-primary-dark transition-colors">
           <span className="material-symbols-outlined text-xl">more_horiz</span>
         </button>
       </div>
@@ -60,7 +60,7 @@ const KanbanColumn: React.FC<KanbanColumnProps> = ({ status, leads }) => {
             <SortableLeadItem key={lead.id} lead={lead} />
           ))}
           {leads.length === 0 && (
-            <div className="flex-1 border-2 border-dashed border-[#dbe0e6] dark:border-slate-800 rounded-xl flex flex-col items-center justify-center text-[#617589] opacity-40 py-10 transition-colors hover:bg-white/50 dark:hover:bg-slate-800/50">
+            <div className="flex-1 border-2 border-dashed border-[#dbe0e6] dark:border-[#38485d] rounded-xl flex flex-col items-center justify-center text-[#617589] dark:text-[#a9bad3] opacity-60 py-10 transition-colors hover:bg-white/50 dark:hover:bg-surface-dark/50">
               <span className="material-symbols-outlined text-4xl mb-2">move_to_inbox</span>
               <p className="text-xs font-bold uppercase tracking-tight">Drop Lead Here</p>
             </div>
@@ -69,7 +69,7 @@ const KanbanColumn: React.FC<KanbanColumnProps> = ({ status, leads }) => {
       </SortableContext>
 
       {leads.length > 0 && (
-        <div className="border-2 border-dashed border-[#dbe0e6] dark:border-slate-800 rounded-xl h-16 flex items-center justify-center text-[#617589] cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors">
+        <div className="border-2 border-dashed border-[#dbe0e6] dark:border-[#38485d] rounded-xl h-14 flex items-center justify-center text-[#617589] dark:text-[#a9bad3] cursor-pointer hover:bg-gray-50 dark:hover:bg-surface-dark transition-colors mt-2">
           <span className="material-symbols-outlined text-xl">add_circle</span>
         </div>
       )}
@@ -133,97 +133,61 @@ const PipelinePage: React.FC = () => {
   };
 
   return (
-    <div className="flex h-[calc(100vh-64px)] overflow-hidden">
-      {/* Sidebar Navigation */}
-      <aside className="w-64 border-r border-[#dbe0e6] dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between p-4 shrink-0">
-        <div className="flex flex-col gap-8">
-          <div className="flex gap-3 items-center">
-            <div className="bg-primary text-white size-10 rounded-full flex items-center justify-center">
-              <span className="material-symbols-outlined">radar</span>
-            </div>
-            <div className="flex flex-col">
-              <h1 className="text-[#111418] dark:text-white text-base font-bold leading-tight">LeadPro CRM</h1>
-              <p className="text-[#617589] dark:text-slate-400 text-xs font-medium">Premium Agent Plan</p>
-            </div>
-          </div>
-          <nav className="flex flex-col gap-1">
-            <Link to="/" className="flex items-center gap-3 px-3 py-2.5 text-[#617589] dark:text-slate-400 hover:bg-background-light dark:hover:bg-slate-800 rounded-lg">
-              <span className="material-symbols-outlined">dashboard</span>
-              <p className="text-sm font-semibold">Dashboard</p>
-            </Link>
-            <button className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary">
-              <span className="material-symbols-outlined">view_kanban</span>
-              <p className="text-sm font-semibold">Pipeline</p>
-            </button>
-            <Link to="/analytics" className="flex items-center gap-3 px-3 py-2.5 text-[#617589] dark:text-slate-400 hover:bg-background-light dark:hover:bg-slate-800 rounded-lg">
-              <span className="material-symbols-outlined">monitoring</span>
-              <p className="text-sm font-semibold">Analytics</p>
-            </Link>
-          </nav>
-        </div>
-        <button className="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 bg-primary text-white text-sm font-bold tracking-wide shadow-md hover:bg-primary/90 transition-all">
-          <span className="material-symbols-outlined mr-2">add</span> Add New Lead
-        </button>
-      </aside>
-
+    <div className="flex flex-1 overflow-hidden">
       {/* Kanban Board Area */}
       <main className="flex-1 flex flex-col overflow-hidden">
-        <header className="flex items-center justify-between border-b border-[#dbe0e6] dark:border-slate-800 bg-white dark:bg-slate-900 px-8 py-4">
-          <div className="flex items-center gap-6">
-            <h2 className="text-[#111418] dark:text-white text-xl font-bold">Pipeline Management</h2>
-            <label className="flex items-center min-w-[300px] h-10 bg-background-light dark:bg-slate-800 rounded-lg px-3 gap-2">
-              <span className="material-symbols-outlined text-[#617589]">search</span>
-              <input className="w-full border-none bg-transparent focus:ring-0 text-sm" placeholder="Search leads..." />
-            </label>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-3">
-              <div className="text-right">
-                <p className="text-sm font-bold">James Wilson</p>
-                <p className="text-[10px] text-[#617589] font-medium uppercase mt-1">Top Performer</p>
-              </div>
-              <div className="size-10 rounded-full bg-cover bg-center border-2 border-primary" style={{ backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCruMo-ElXpujDhxnFx3d_BIdTYq4VnUG_o-S-7z6lJDLmcaEkPjE8gOQSZVJQ-ccCWVXoHTrggGnyeqUmz72gx1g5dPhxg2h_vGZfjtl1zjl5g3Zbk08E5FatZ4pYtZxrzBd4PwVodiYNymlvrE2KeXd5NoE9sc4RLTC5qT_6RyeYHXAbSNV1O-kB9lhvFvLCoLS1Cv3I-6Omq9Dj8pkXgyRyjMYgn9-IjkGI-S790PchIzwsmmuWEwsrMTmSF-eL08RPOd9LgDqE")' }} />
+        <header className="flex items-center justify-between border-b border-[#f0f2f4] dark:border-[#171f33] bg-white dark:bg-[#0b1326] px-8 py-4 z-10">
+            <div className="flex items-center gap-6">
+              <h2 className="text-[#111418] dark:text-white text-2xl font-black tracking-tight">Lead Pipeline</h2>
+              <label className="hidden md:flex items-center min-w-[300px] h-10 bg-[#f0f2f4] dark:bg-surface-dark rounded-lg px-3 gap-2 border border-transparent focus-within:border-primary/50 transition-colors">
+                <span className="material-symbols-outlined text-[#617589] dark:text-[#a9bad3]">search</span>
+                <input className="w-full border-none bg-transparent focus:ring-0 text-sm dark:text-white placeholder:text-[#617589] dark:placeholder:text-[#a9bad3]" placeholder="Search pipeline..." />
+              </label>
             </div>
-          </div>
-        </header>
+            <div className="flex items-center gap-4">
+              <button className="flex items-center justify-center gap-2 h-10 px-4 bg-primary dark:bg-gradient-to-br dark:from-primary-dark dark:to-primary-container text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 transition-all rounded-lg">
+                <span className="material-symbols-outlined text-lg">add</span> New Deal
+              </button>
+            </div>
+          </header>
 
-        <DndContext
-          sensors={sensors}
-          collisionDetection={closestCorners}
-          onDragStart={handleDragStart}
-          onDragEnd={handleDragEnd}
-        >
-          <div className="flex-1 overflow-x-auto bg-background-light dark:bg-background-dark p-8 flex gap-6 items-start">
-            {statuses.map((status) => (
-              <KanbanColumn
-                key={status}
-                status={status}
-                leads={leads.filter(l => l.status === status)}
-              />
-            ))}
-          </div>
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCorners}
+            onDragStart={handleDragStart}
+            onDragEnd={handleDragEnd}
+          >
+            <div className="flex-1 overflow-x-auto overflow-y-auto bg-[#f8fafc] dark:bg-[#0b1326] p-8 flex gap-6 items-start h-full pb-24">
+              {statuses.map((status) => (
+                <KanbanColumn
+                  key={status}
+                  status={status}
+                  leads={leads.filter(l => l.status === status)}
+                />
+              ))}
+            </div>
 
-          <DragOverlay>
-            {activeLead ? (
-              <div className="bg-white dark:bg-slate-900 rounded-xl p-4 shadow-xl border border-primary/30 rotate-2 scale-105 pointer-events-none w-[300px]">
-                <div className="flex flex-col gap-3">
-                  <div className="flex gap-3">
-                    <div
-                      className="w-16 h-16 bg-cover bg-center rounded-lg shrink-0"
-                      style={{ backgroundImage: `url("${activeLead.property.imageUrl}")` }}
-                    />
-                    <div className="flex flex-col overflow-hidden">
-                      <p className="text-sm font-bold text-[#111418] dark:text-white truncate">{activeLead.property.title}</p>
-                      <p className="text-xs text-[#617589] mt-1">${activeLead.property.price.toLocaleString()}</p>
+            <DragOverlay>
+              {activeLead ? (
+                <div className="bg-white dark:bg-surface-high rounded-xl p-4 shadow-2xl border border-primary/30 ring-2 ring-primary dark:ring-primary-dark rotate-3 scale-105 pointer-events-none w-[320px]">
+                  <div className="flex flex-col gap-3">
+                    <div className="flex gap-3">
+                      <div
+                        className="w-16 h-16 bg-cover bg-center rounded-lg shrink-0 shadow-inner"
+                        style={{ backgroundImage: `url("${activeLead.property.imageUrl}")` }}
+                      />
+                      <div className="flex flex-col overflow-hidden justify-center">
+                        <p className="text-sm font-bold text-[#111418] dark:text-white truncate">{activeLead.property.title}</p>
+                        <p className="text-xs font-semibold text-primary dark:text-primary-dark mt-1">${activeLead.property.price.toLocaleString()}</p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ) : null}
-          </DragOverlay>
-        </DndContext>
-      </main>
-    </div>
+              ) : null}
+            </DragOverlay>
+          </DndContext>
+        </main>
+      </div>
   );
 };
 

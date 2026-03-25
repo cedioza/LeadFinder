@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { getAllProperties } from './db.js';
@@ -8,9 +9,9 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
-app.get('/api/properties', (req, res) => {
+app.get('/api/properties', async (req, res) => {
     try {
-        const properties = getAllProperties();
+        const properties = await getAllProperties();
         res.json(properties);
     } catch (error) {
         console.error('Error fetching properties:', error);
@@ -51,8 +52,9 @@ app.post('/api/scrape/wallapop', (req, res) => {
 
 app.post('/api/scrape/fotocasa', (req, res) => {
     console.log('Manual Fotocasa scrape triggered via API...');
+    const sorting = req.body.sorting || 'scoring';
 
-    exec('node fotocasa.js', { cwd: __dirname }, (error, stdout, stderr) => {
+    exec(`node fotocasa.js --sorting=${sorting}`, { cwd: __dirname }, (error, stdout, stderr) => {
         if (error) {
             console.error(`Scrape execution error: ${error.message}`);
             return res.status(500).json({ error: 'Failed to run scraper', details: error.message });
@@ -62,6 +64,23 @@ app.post('/api/scrape/fotocasa', (req, res) => {
         }
         console.log(`Scrape output: ${stdout}`);
         res.json({ message: 'Scraping Fotocasa completed successfully', output: stdout });
+    });
+});
+
+app.post('/api/scrape/idealista', (req, res) => {
+    console.log('Manual Idealista scrape triggered via API...');
+    const order = req.body.order || 'relevance';
+
+    exec(`node idealista.js --order=${order}`, { cwd: __dirname }, (error, stdout, stderr) => {
+        if (error) {
+            console.error(`Scrape execution error: ${error.message}`);
+            return res.status(500).json({ error: 'Failed to run Idealista scraper', details: error.message });
+        }
+        if (stderr) {
+            console.error(`Scrape stderr: ${stderr}`);
+        }
+        console.log(`Scrape output: ${stdout}`);
+        res.json({ message: 'Scraping Idealista completed successfully', output: stdout });
     });
 });
 
@@ -185,6 +204,104 @@ Usa HTML básico (<b>, <i>) para resaltar lo importante si lo deseas, pero mant�
     } catch (error) {
         console.error('Failed to call Mistral API:', error.message);
         res.status(500).json({ error: 'Network error calling Mistral API', details: error.message });
+    }
+});
+
+app.post('/api/whatsapp/generate-template', async (req, res) => {
+    console.log('Generating WhatsApp Template for YCloud with Mistral AI...');
+    const { promptText, propertyData } = req.body;
+
+    const MISTRAL_API_KEY = process.env.MISTRAL_API_KEY;
+
+    // Structured prompt explaining YCloud format for AI
+    let prompt = `Eres un experto en API de WhatsApp Business y YCloud. Genera una estructura JSON válida que cumpla con el modelo 'WhatsappTemplateCreateRequest' de YCloud.
+    
+    Reglas de la estructura que debes devolver:
+    1. Debe ser un objeto JSON único con:
+       - 'name': Nombre único (letras minúsculas, números y guiones bajos). ej: 'plantilla_contacto_inmueble'.
+       - 'language': 'es' (Español).
+       - 'category': Un valor de: 'AUTHENTICATION', 'MARKETING', 'UTILITY'. Generalmente utiliza 'MARKETING' u 'UTILITY'.
+       - 'components': Una lista de componentes. Debe haber un componente de tipo 'BODY'.
+    
+    Detalles de 'components':
+    - Componente BODY: obligatorio. 'type': 'BODY', 'text': Texto del mensaje (máximo 1024 chars). Puedes usar variables {{1}}, {{2}} para datos dinámicos.
+    - Componente HEADER (opcional): 'type': 'HEADER', 'format': 'TEXT', 'text': Máximo 60 chars.
+    - Componente BUTTONS (opcional): 'type': 'BUTTONS', 'buttons': Lista de botones. ej: Tipo 'PHONE_NUMBER' o 'URL'.
+    
+    Datos a integrar en el texto del BODY o Header si se desea:
+    - Contexto/Instrucción del usuario: ${promptText || 'Contacto inicial para venta de vivienda'}
+    ${propertyData ? `- Propiedad: ${JSON.stringify(propertyData)}` : ''}
+
+    DEVUELVE SOLO EL JSON ESTRUCTURADO SIN TEXTO ADICIONAL NI COMENTARIOS.`;
+
+    try {
+        const response = await fetch('https://api.mistral.ai/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${MISTRAL_API_KEY}`
+            },
+            body: JSON.stringify({
+                model: 'mistral-small-latest',
+                messages: [{ role: 'user', content: prompt }],
+                temperature: 0.5, // Lower temperature for more accurate JSON structures
+                max_tokens: 800
+            })
+        });
+
+        const data = await response.json();
+        if (data.choices && data.choices[0] && data.choices[0].message) {
+            let content = data.choices[0].message.content.trim();
+            
+            // Clean markdown syntax around JSON if any
+            if (content.startsWith('```json')) {
+                content = content.replace(/^```json/, '').replace(/```$/, '').trim();
+            } else if (content.startsWith('```')) {
+                content = content.replace(/^```/, '').replace(/```$/, '').trim();
+            }
+
+            try {
+                const templateRequest = JSON.parse(content);
+                res.json({ success: true, data: templateRequest });
+            } catch (err) {
+                console.error('Failed to parse AI response as JSON:', content);
+                res.status(500).json({ error: 'AI did not return valid JSON', rawContent: content });
+            }
+        } else {
+            res.status(500).json({ error: 'Failed to generate template from Mistral API', details: data });
+        }
+    } catch (error) {
+        console.error('Mistral API error:', error.message);
+        res.status(500).json({ error: 'Network error calling Mistral API' });
+    }
+});
+
+app.post('/api/whatsapp/templates', async (req, res) => {
+    const { templateData, wabaId } = req.body;
+    const YCLOUD_API_KEY = process.env.YCLOUD_API_KEY;
+
+    if (!templateData) {
+        return res.status(400).json({ error: 'templateData is required' });
+    }
+
+    try {
+        const response = await fetch('https://api.ycloud.com/v2/whatsapp/templates', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-API-Key': YCLOUD_API_KEY
+            },
+            body: JSON.stringify({
+                ...templateData,
+                wabaId: wabaId || process.env.YCLOUD_WABA_ID || 'dummy-waba-id' // Fallback
+            })
+        });
+
+        const data = await response.json();
+        res.status(response.status).json(data);
+    } catch (error) {
+        console.error('YCloud API error:', error.message);
+        res.status(500).json({ error: 'Failed to communicate with YCloud API' });
     }
 });
 

@@ -8,6 +8,8 @@ import AnalyticsPage from './pages/AnalyticsPage';
 import SettingsPage from './pages/SettingsPage';
 import FotocasaPage from './pages/FotocasaPage';
 import ContactLeadPage from './pages/ContactLeadPage';
+import DemoCardsPage from './pages/DemoCardsPage';
+import AutomationPage from './pages/AutomationPage';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import { Property, Lead, LeadStatus } from './types';
@@ -16,10 +18,13 @@ import { MOCK_PROPERTIES, MOCK_LEADS } from './constants';
 interface LeadContextType {
   properties: Property[];
   leads: Lead[];
+  selectedPropertyIds: string[];
   interestProperty: (id: string) => void;
   discardProperty: (id: string) => void;
   updateLeadStatus: (leadId: string, status: LeadStatus) => void;
   addNewLead: (propertyId: string) => void;
+  toggleSelectProperty: (id: string) => void;
+  clearSelection: () => void;
 }
 
 export const LeadContext = createContext<LeadContextType | undefined>(undefined);
@@ -33,6 +38,13 @@ export const useLeads = () => {
 const App: React.FC = () => {
   const [properties, setProperties] = useState<Property[]>(MOCK_PROPERTIES);
   const [leads, setLeads] = useState<Lead[]>(MOCK_LEADS);
+  const [selectedPropertyIds, setSelectedPropertyIds] = useState<string[]>([]);
+
+  const toggleSelectProperty = (id: string) => {
+    setSelectedPropertyIds(prev => prev.includes(id) ? prev.filter(pId => pId !== id) : [...prev, id]);
+  };
+
+  const clearSelection = () => setSelectedPropertyIds([]);
 
   useEffect(() => {
     fetch('/api/properties')
@@ -47,7 +59,7 @@ const App: React.FC = () => {
           sqft: item.sqft !== null ? item.sqft : 0,
           beds: item.beds !== null ? item.beds : 0,
           baths: item.baths !== null ? item.baths : 0,
-          timeAgo: new Date(item.date_scraped).toLocaleDateString(),
+          timeAgo: item.publication_date ? `Listed: ${item.publication_date}` : `Recorded: ${new Date(item.date_scraped).toLocaleDateString()}`,
           imageUrl: item.image_url || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80',
           images: item.images ? JSON.parse(item.images) : [],
           source: item.source || 'Wallapop',
@@ -60,6 +72,7 @@ const App: React.FC = () => {
           antiquity: item.antiquity || null,
           conservationStatus: item.conservationStatus || null,
           propertyType: item.propertyType || null,
+          user_type: item.user_type || null,
         }));
         setProperties(mappedProperties);
       })
@@ -98,11 +111,11 @@ const App: React.FC = () => {
   };
 
   return (
-    <LeadContext.Provider value={{ properties, leads, interestProperty, discardProperty, updateLeadStatus, addNewLead }}>
+    <LeadContext.Provider value={{ properties, leads, selectedPropertyIds, interestProperty, discardProperty, updateLeadStatus, addNewLead, toggleSelectProperty, clearSelection }}>
       <BrowserRouter>
-        <div className="flex flex-col min-h-screen">
+        <div className="flex flex-col min-h-screen bg-background-light dark:bg-background-dark transition-colors">
           <Header />
-          <main className="flex-grow">
+          <main className="flex-1 flex flex-col">
             <Routes>
               <Route path="/" element={<LeadsPage />} />
               <Route path="/property/:id" element={<PropertyDetailPage />} />
@@ -111,9 +124,10 @@ const App: React.FC = () => {
               <Route path="/fotocasa" element={<FotocasaPage />} />
               <Route path="/contact/:id" element={<ContactLeadPage />} />
               <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/demo-cards" element={<DemoCardsPage />} />
+              <Route path="/automation" element={<AutomationPage />} />
             </Routes>
           </main>
-          <Footer />
         </div>
       </BrowserRouter>
     </LeadContext.Provider>

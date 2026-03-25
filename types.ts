@@ -22,6 +22,7 @@ export interface Property {
   antiquity?: string;
   conservationStatus?: string;
   propertyType?: string;
+  user_type?: string;
   analysis?: {
     urgency: string;
     reason: string;

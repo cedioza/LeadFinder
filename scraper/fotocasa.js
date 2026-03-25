@@ -2,15 +2,25 @@ import { insertFotocasaProperty, getPropertiesCount } from './db.js';
 import dotenv from 'dotenv';
 dotenv.config();
 
-export async function runFotocasaScraper() {
-    console.log('Starting Fotocasa scraper...');
+function isFake(item) {
+    const price = item.transaction?.price !== undefined ? parseFloat(item.transaction.price) : (item.price?.amount !== undefined ? parseFloat(item.price.amount) : null);
+    if (!price && price !== 0) return true;
+    if (price < 500) return true; // Low for real estate sales
+    if (!item.description || item.description.length < 30) return true;
+    if (!item.multimedia || item.multimedia.length === 0) return true;
+    return false;
+}
 
-    const url = "https://fotocasa1.p.rapidapi.com/listproperties?locationId=724,19,46,0,0,0,0,0,0&propertyType=Homes&operation=sale&pageNumber=1&latitude=39.4699&longitude=-0.3763&sorting=scoring";
+export async function runFotocasaScraper(sorting = 'scoring') {
+    console.log(`Starting Fotocasa scraper with sorting: ${sorting}...`);
+
+    const page = Math.floor(Math.random() * 10) + 1;
+    const url = `https://fotocasa1.p.rapidapi.com/listproperties?locationId=724,19,46,0,0,0,0,0,0&propertyType=Homes&operation=sale&pageNumber=${page}&latitude=39.4699&longitude=-0.3763&sorting=${sorting}`;
     const options = {
         method: 'GET',
         headers: {
             'x-rapidapi-host': 'fotocasa1.p.rapidapi.com',
-            'x-rapidapi-key': process.env.RAPIDAPI_KEY || ''
+            'x-rapidapi-key': (process.env.RAPIDAPI_KEY && process.env.RAPIDAPI_KEY.trim() !== "") ? process.env.RAPIDAPI_KEY : '38171e55bamshdf10d5dc9af8de5p198d7fjsn28d311c58a18'
         }
     };
 
@@ -24,9 +34,13 @@ export async function runFotocasaScraper() {
         const items = data.items || [];
         console.log(`Fetched ${items.length} items from Fotocasa API.`);
 
+        // Apply Fake Filter
+        const validItems = items.filter(item => !isFake(item));
+        console.log(`Filtered ${items.length - validItems.length} items as fakes. Valid items: ${validItems.length}`);
+
         let newInserted = 0;
 
-        for (const item of items) {
+        for (const item of validItems) {
             // Extract title from description or features
             let title = 'No title';
             if (item.features) {
@@ -95,20 +109,22 @@ export async function runFotocasaScraper() {
                 street: item.street || null,
                 floor: item.floor || null,
                 antiquity: item.antiquity || null,
-                phone: item.phone || null
+                phone: item.phone || null,
+                user_type: item.agency?.type === 'professional' ? 'Agency' : 'Private',
+                publication_date: item.date ? item.date.split('T')[0] : null
             };
 
             if (!property.id) {
                 property.id = property.url || Math.random().toString(36).substring(7);
             }
 
-            const inserted = insertFotocasaProperty(property);
+            const inserted = await insertFotocasaProperty(property);
             if (inserted) {
                 newInserted++;
             }
         }
 
-        const totalProperties = getPropertiesCount();
+        const totalProperties = await getPropertiesCount();
         console.log(`Finished processing Fotocasa. Inserted ${newInserted} new properties.`);
         console.log(`Total properties tracked: ${totalProperties}`);
     } catch (err) {
@@ -118,8 +134,10 @@ export async function runFotocasaScraper() {
 
 // Run immediately if called explicitly
 if (process.argv[1] && process.argv[1].endsWith('fotocasa.js')) {
-    import('./db.js').then(({ initDb }) => {
-        initDb();
-        runFotocasaScraper();
+    import('./db.js').then(async ({ initDb }) => {
+        await initDb();
+        const sortingArg = process.argv.find(arg => arg.startsWith('--sorting='));
+        const sorting = sortingArg ? sortingArg.split('=')[1] : 'scoring';
+        runFotocasaScraper(sorting);
     });
 }

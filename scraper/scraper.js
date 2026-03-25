@@ -22,7 +22,7 @@ const input = {
 
 export async function runScraper() {
     console.log('Starting Wallapop scraper...');
-    initDb();
+    await initDb();
 
     try {
         const run = await client.actor("fQhqfmU7j1es1doPs").call(input);
@@ -54,13 +54,13 @@ export async function runScraper() {
                 property.id = property.url || Math.random().toString(36).substring(7);
             }
 
-            const inserted = insertProperty(property);
+            const inserted = await insertProperty(property);
             if (inserted) {
                 newInserted++;
             }
         }
 
-        const totalProperties = getPropertiesCount();
+        const totalProperties = await getPropertiesCount();
         console.log(`Finished processing. Inserted ${newInserted} new properties.`);
         console.log(`Total properties tracked: ${totalProperties}`);
     } catch (err) {

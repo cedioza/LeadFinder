@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Property } from '../types';
@@ -11,183 +10,175 @@ interface PropertyCardProps {
 }
 
 const PropertyCard: React.FC<PropertyCardProps> = ({ property, layout = 'vertical' }) => {
-  const { interestProperty, discardProperty } = useLeads();
+  const { interestProperty, discardProperty, selectedPropertyIds, toggleSelectProperty } = useLeads();
+  const isSelected = selectedPropertyIds.includes(property.id);
+
   const diff = property.aiEstimate - property.price;
   const isUnderpriced = diff > 0;
   const underpricedPercent = ((diff / property.aiEstimate) * 100).toFixed(1);
 
+  const isAgency = property.user_type !== 'Private';
+  const agencyTag = isAgency ? 'Agencia' : 'Particular';
+
   if (layout === 'horizontal') {
     return (
-      <div className="bg-white dark:bg-[#1a222c] rounded-xl overflow-hidden shadow-sm border border-[#f0f2f4] dark:border-[#2a343e] group hover:shadow-md transition-shadow flex h-48">
-        <Link to={`/property/${property.id}`} className="block relative w-1/3 overflow-hidden shrink-0">
+      <div className="glass-morphic glass-card overflow-hidden hover:scale-[1.01] transition-all duration-300 flex flex-row h-48 group shadow-md">
+        <Link to={`/property/${property.id}`} className="w-1/3 shrink-0 relative overflow-hidden">
           {property.imageUrl ? (
             <div
-              className="w-full h-full bg-cover bg-center transition-transform group-hover:scale-105 duration-500"
+              className="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
               style={{ backgroundImage: `url("${property.imageUrl}")` }}
             />
           ) : (
             <GeneratedImage title={property.title} />
           )}
-          <div className="absolute top-3 left-3 flex gap-2">
+          <div className="absolute top-3 left-3 flex flex-col gap-1 items-start">
             {property.badge && (
-              <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider ${property.badge.toLowerCase().includes('drop') ? 'bg-orange-500 text-white' : 'bg-primary text-white'}`}>
+              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-orange-500 text-white uppercase tracking-wider shadow-md">
                 {property.badge}
               </span>
             )}
-            {property.source && (
-              <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider ${property.source === 'Fotocasa' ? 'bg-blue-600 text-white' : 'bg-green-500 text-white'}`}>
-                {property.source}
-              </span>
-            )}
+            <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider shadow-md ${isAgency ? 'bg-blue-600/90 text-white' : 'bg-[#111418]/80 text-white'}`}>
+              {agencyTag}
+            </span>
           </div>
         </Link>
 
         <div className="p-4 flex flex-col flex-grow min-w-0">
           <div className="flex justify-between items-start mb-1">
-            <h3 className="text-lg font-bold truncate pr-2">{property.title}</h3>
-            <span className="text-lg font-bold text-primary shrink-0">${property.price.toLocaleString()}</span>
+            <h3 className="text-base font-bold text-[#111418] dark:text-white truncate pr-2">{property.title}</h3>
+            <span className="text-base font-bold text-primary dark:text-primary-dark">€{property.price.toLocaleString()}</span>
           </div>
+          <p className="text-gray-500 text-xs truncate mb-2">{property.location || 'Ubicación'}</p>
 
-          <div className="flex gap-4 text-[#617589] dark:text-[#9ca3af] text-xs mb-3">
+          <div className="flex gap-3 text-[#617589] dark:text-[#a9bad3] text-xs mb-3">
             <div className="flex items-center gap-1">
-              <span className="material-symbols-outlined text-base">square_foot</span>
-              <span>{property.sqft.toLocaleString()} sqft</span>
+              <span className="material-symbols-outlined text-[16px]">square_foot</span>
+              <span>{property.sqft} m²</span>
             </div>
-            <div className="flex items-center gap-1">
-              <span className="material-symbols-outlined text-base">bed</span>
-              <span>{property.beds}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <span className="material-symbols-outlined text-base">shower</span>
-              <span>{property.baths}</span>
+            <div className="flex items-center gap-1 border-l border-[#f0f2f4] dark:border-[#38485d] pl-2">
+              <span className="material-symbols-outlined text-[16px]">bed</span>
+              <span>{property.beds} Hab</span>
             </div>
           </div>
 
-          <div className="bg-success/10 border border-success/20 rounded-lg p-2 mb-auto flex items-center justify-between gap-4">
-            <div className="flex flex-col">
-              <span className="text-[10px] font-medium text-success uppercase">AI Estimate</span>
-              <span className="text-xs font-bold text-success">${property.aiEstimate.toLocaleString()}</span>
+          <div className="bg-success/5 dark:bg-success/10 border border-success/10 rounded-lg p-2 mb-3 backdrop-blur-md flex items-center justify-between">
+            <div className="flex items-center gap-1">
+              <span className="material-symbols-outlined text-success text-[12px]">auto_awesome</span>
+              <span className="text-[10px] font-bold text-success uppercase">Análisis IA</span>
             </div>
-            <div className="flex-1 bg-gray-200 dark:bg-gray-700 h-1 rounded-full overflow-hidden">
-              <div
-                className="bg-success h-full transition-all duration-1000"
-                style={{ width: `${Math.min(100, (property.price / property.aiEstimate) * 100)}%` }}
-              />
-            </div>
-            <span className="text-[10px] text-success font-bold italic whitespace-nowrap">
-              {isUnderpriced ? `-${underpricedPercent}%` : 'Fair'}
+            <span className="text-[10px] font-bold text-success">
+              {isUnderpriced ? `~${underpricedPercent}% por debajo` : 'Valor justo'}
             </span>
           </div>
 
-          <div className="flex gap-2 mt-3">
-            <button
-              onClick={() => interestProperty(property.id)}
-              className="flex-1 flex items-center justify-center gap-2 bg-success text-white py-1.5 rounded-lg font-bold text-xs hover:brightness-110 transition-all"
-            >
-              <span className="material-symbols-outlined text-lg">check_circle</span> Interested
+          <div className="flex gap-2 mt-auto">
+            {property.url && (
+              <a href={property.url} target="_blank" rel="noopener noreferrer" className="size-8 flex items-center justify-center bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-white rounded-lg hover:text-primary transition-colors" title="Abrir enlace">
+                <span className="material-symbols-outlined text-[18px]">open_in_new</span>
+              </a>
+            )}
+            <button onClick={(e) => { e.preventDefault(); interestProperty(property.id); }} className="flex-1 flex items-center justify-center gap-1 bg-primary text-white py-1 rounded-lg font-bold text-xs shadow-sm hover:brightness-110 transition-all">
+              Guardar
             </button>
-            <button
-              onClick={() => discardProperty(property.id)}
-              className="px-3 flex items-center justify-center bg-danger text-white py-1.5 rounded-lg font-bold text-xs hover:brightness-110 transition-all"
-            >
-              <span className="material-symbols-outlined text-lg">cancel</span>
-            </button>
-            <Link
-              to={`/property/${property.id}`}
-              className="px-3 flex items-center justify-center bg-[#f0f2f4] dark:bg-[#202936] text-[#111418] dark:text-white py-1.5 rounded-lg font-bold text-xs hover:bg-gray-200 transition-all"
-            >
-              <span className="material-symbols-outlined text-lg">visibility</span>
-            </Link>
           </div>
         </div>
       </div>
     );
   }
 
+  // --- VERTICAL LOGIC (Design 1: Overlay) ---
   return (
-    <div className="bg-white dark:bg-[#1a222c] rounded-xl overflow-hidden shadow-sm border border-[#f0f2f4] dark:border-[#2a343e] group hover:shadow-md transition-shadow h-full flex flex-col">
-      <Link to={`/property/${property.id}`} className="block relative aspect-video overflow-hidden">
-        {property.imageUrl ? (
-          <div
-            className="w-full h-full bg-cover bg-center transition-transform group-hover:scale-105 duration-500"
-            style={{ backgroundImage: `url("${property.imageUrl}")` }}
-          />
-        ) : (
-          <GeneratedImage title={property.title} />
-        )}
-        <div className="absolute top-3 left-3 flex gap-2">
-          {property.badge && (
-            <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider ${property.badge.toLowerCase().includes('drop') ? 'bg-orange-500 text-white' : 'bg-primary text-white'
-              }`}>
-              {property.badge}
-            </span>
-          )}
-          {property.source && (
-            <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider ${property.source === 'Fotocasa' ? 'bg-blue-600 text-white' : 'bg-green-500 text-white'}`}>
-              {property.source}
-            </span>
-          )}
-        </div>
+    <div className={`glass-morphic glass-card rounded-2xl overflow-hidden aspect-[3/4] relative group cursor-pointer shadow-lg hover:translate-y-[-4px] transition-all duration-500 ${isSelected ? 'ring-2 ring-primary border-primary' : ''}`}>
+      <Link to={`/property/${property.id}`} className="absolute inset-0 block">
+        <div 
+          className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
+          style={{ backgroundImage: `url(${property.imageUrl || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80'})` }}
+        />
+        {/* dark overlay gradient */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
       </Link>
+      
+      {/* Floating Checkbox */}
+      <div className="absolute top-4 left-4 z-20" onClick={(e) => e.stopPropagation()}>
+        <input
+          type="checkbox"
+          checked={isSelected}
+          onChange={() => toggleSelectProperty(property.id)}
+          className="size-5 rounded-md border-white/30 text-primary focus:ring-primary bg-white/10 backdrop-blur-md cursor-pointer shadow-md"
+        />
+      </div>
 
-      <div className="p-4 flex flex-col flex-grow">
-        <div className="flex justify-between items-start mb-2">
-          <h3 className="text-lg font-bold truncate pr-2">{property.title}</h3>
-          <span className="text-lg font-bold text-primary">${property.price.toLocaleString()}</span>
-        </div>
+      {/* Floating Top Left: Price */}
+      <div className="absolute top-4 left-11 glass-morphic bg-white/10 backdrop-blur-xl border border-white/20 px-3 py-1.5 rounded-full flex items-center gap-1 shadow-md">
+        <span className="text-xs font-black text-white">€{property.price.toLocaleString()}</span>
+      </div>
 
-        <div className="bg-success/10 border border-success/20 rounded-lg p-3 mb-4">
-          <div className="flex justify-between items-center mb-1">
-            <span className="text-xs font-medium text-success uppercase">AI Estimate</span>
-            <span className="text-xs font-bold text-success">${property.aiEstimate.toLocaleString()}</span>
-          </div>
-          <div className="w-full bg-gray-200 dark:bg-gray-700 h-1.5 rounded-full overflow-hidden">
-            <div
-              className="bg-success h-full transition-all duration-1000"
-              style={{ width: `${Math.min(100, (property.price / property.aiEstimate) * 100)}%` }}
-            />
-          </div>
-          <p className="text-[11px] text-success mt-1 font-medium italic">
-            {isUnderpriced ? `Underpriced by ~${underpricedPercent}%` : 'Fair Market Value'}
-          </p>
-        </div>
 
-        <div className="flex gap-4 text-[#617589] dark:text-[#9ca3af] text-sm mb-4">
-          <div className="flex items-center gap-1">
-            <span className="material-symbols-outlined text-lg">square_foot</span>
-            <span>{property.sqft.toLocaleString()} sqft</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <span className="material-symbols-outlined text-lg">bed</span>
-            <span>{property.beds}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <span className="material-symbols-outlined text-lg">shower</span>
-            <span>{property.baths}</span>
-          </div>
-        </div>
+      {/* Floating Top Right: Tags */}
+      <div className="absolute top-4 right-4 flex flex-col gap-1 items-end">
+        {property.badge && (
+          <span className="text-[10px] font-bold px-2 py-1 rounded bg-orange-500 text-white uppercase tracking-wider backdrop-blur-sm shadow-md">
+            {property.badge}
+          </span>
+        )}
+        <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider backdrop-blur-sm shadow-md ${isAgency ? 'bg-blue-600/80 text-white' : 'bg-black/60 text-white'}`}>
+          {agencyTag}
+        </span>
+      </div>
 
-        <div className="flex gap-2 mt-auto">
-          <button
-            onClick={() => interestProperty(property.id)}
-            className="flex-1 flex items-center justify-center gap-2 bg-success text-white py-2 rounded-lg font-bold text-sm hover:brightness-110 transition-all"
-          >
-            <span className="material-symbols-outlined text-xl">check_circle</span> Interested
-          </button>
-          <button
-            onClick={() => discardProperty(property.id)}
-            className="flex-1 flex items-center justify-center gap-2 bg-danger text-white py-2 rounded-lg font-bold text-sm hover:brightness-110 transition-all"
-          >
-            <span className="material-symbols-outlined text-xl">cancel</span> Discard
-          </button>
-        </div>
-
-        <Link
-          to={`/property/${property.id}`}
-          className="w-full mt-3 text-[#617589] dark:text-[#9ca3af] text-sm font-medium hover:text-primary underline flex items-center justify-center gap-1"
-        >
-          View Analysis Details <span className="material-symbols-outlined text-sm">open_in_new</span>
+      {/* Bottom Glass Panel */}
+      <div className="absolute bottom-4 inset-x-4 p-4 glass-morphic bg-white/10 backdrop-blur-xl border border-white/10 rounded-xl flex flex-col gap-2 pointer-events-auto">
+        <Link to={`/property/${property.id}`}>
+          <h3 className="text-base font-bold text-white truncate hover:underline">{property.title}</h3>
+          <p className="text-white/70 text-xs truncate">{property.location || 'Ubicación'}</p>
         </Link>
+        
+        <div className="flex items-center gap-3 mt-1">
+          <div className="flex items-center gap-1 text-white/90 text-xs">
+            <span className="material-symbols-outlined text-[16px]">bed</span>
+            <span>{property.beds} Hab</span>
+          </div>
+          <div className="flex items-center gap-1 text-white/90 text-xs border-l border-white/20 pl-3">
+            <span className="material-symbols-outlined text-[16px]">square_foot</span>
+            <span>{property.sqft} m²</span>
+          </div>
+          {isUnderpriced && (
+            <div className="ml-auto flex items-center gap-0.5 bg-success/30 border border-success/20 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full backdrop-blur-md">
+              <span className="material-symbols-outlined text-[12px]">auto_awesome</span>
+              <span>-{underpricedPercent}%</span>
+            </div>
+          )}
+        </div>
+
+        {/* Action Buttons Row */}
+        <div className="flex gap-2 mt-2 pt-2 border-t border-white/10">
+          {property.url && (
+            <a 
+              href={property.url} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="size-8 flex items-center justify-center bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors border border-white/10" 
+              title="Abrir original"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="material-symbols-outlined text-[18px]">open_in_new</span>
+            </a>
+          )}
+          <button 
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); interestProperty(property.id); }} 
+            className="flex-1 flex items-center justify-center gap-1 bg-[#cbf026] text-[#0b1326] py-1.5 rounded-lg font-bold text-xs hover:brightness-110 transition-all shadow-md"
+          >
+            <span className="material-symbols-outlined text-[16px]">bookmark</span> Save to CRM
+          </button>
+          <button 
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); discardProperty(property.id); }} 
+            className="size-8 flex items-center justify-center bg-white/10 hover:bg-red-500/30 text-white/70 hover:text-white rounded-lg transition-colors border border-white/10"
+            title="Discard"
+          >
+            <span className="material-symbols-outlined text-[18px]">delete</span>
+          </button>
+        </div>
       </div>
     </div>
   );

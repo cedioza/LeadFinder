@@ -1,14 +1,36 @@
 import cron from 'node-cron';
 import { runScraper } from './scraper.js';
+import { runFotocasaScraper } from './fotocasa.js';
+import { runIdealistaScraper } from './idealista.js';
 
-console.log('Initializing Wallapop Scraper Cron Job...');
-console.log('Scraper is scheduled to run every 3 hours.');
+console.log('Initializing All Scrapers (Wallapop, Fotocasa, Idealista) Cron Job...');
+console.log('Scraper is scheduled to run every hour.');
 
-// Schedule for every 3 hours (0 */3 * * *)
-// cron.schedule('0 */3 * * *', async () => {
-//     console.log(`[${new Date().toISOString()}] Executing scheduled scraper run...`);
-//     await runScraper();
-// });
+// Schedule for every hour
+cron.schedule('0 * * * *', async () => {
+    console.log(`[${new Date().toISOString()}] Executing scheduled multi-scraper run...`);
+    
+    try {
+        console.log('--- Running Wallapop ---');
+        await runScraper();
+    } catch (e) {
+        console.error('Error running Wallapop scraper:', e.message);
+    }
+
+    try {
+        console.log('--- Running Idealista ---');
+        await runIdealistaScraper('relevance');
+    } catch (e) {
+        console.error('Error running Idealista scraper:', e.message);
+    }
+
+    try {
+        console.log('--- Running Fotocasa ---');
+        await runFotocasaScraper('scoring');
+    } catch (e) {
+        console.error('Error running Fotocasa scraper:', e.message);
+    }
+});
 
 // Keep process alive
 process.stdin.resume();

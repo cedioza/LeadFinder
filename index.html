@@ -17,10 +17,15 @@
                 extend: {
                     colors: {
                         "primary": "#137fec",
+                        "primary-dark": "#7bd0ff",
+                        "primary-container": "#008abb",
                         "background-light": "#f6f7f8",
-                        "background-dark": "#101922",
+                        "background-dark": "#0b1326",
+                        "surface-dark": "#171f33",
+                        "surface-high": "#2d3449",
                         "success": "#22c55e",
                         "danger": "#ef4444",
+                        "tertiary": "#ffb2b7",
                     },
                     fontFamily: {
                         "sans": ["Inter", "sans-serif"],
@@ -63,10 +68,47 @@
         .dark ::-webkit-scrollbar-thumb {
             background: #374151;
         }
+
+        .glass-morphic {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        .dark .glass-morphic {
+            background: rgba(15, 23, 42, 0.2); /* Deep slate with transparency */
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            border-radius: 1rem;
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .glass-card {
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        .ambient-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, rgba(56, 189, 248, 0.02) 50%, transparent 100%);
+            filter: blur(50px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glow-1 { top: -200px; right: -200px; }
+        .glow-2 { bottom: -200px; left: -200px; }
     </style>
 </head>
 
-<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white antialiased">
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white antialiased overflow-x-hidden">
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
 </body>
