@@ -98,7 +98,7 @@ export async function insertProperty(property) {
   `;
   const values = [property.id, property.title, property.price, property.currency, property.location, property.url, property.image_url, property.images, property.description, property.source, property.sqft, property.beds, property.baths, property.user_type, property.publication_date];
   const result = await pool.query(query, values);
-  return result.rowCount > 0;
+  return (result.rowCount ?? 0) > 0;
 }
 
 export async function insertFotocasaProperty(property) {
@@ -109,7 +109,7 @@ export async function insertFotocasaProperty(property) {
   `;
   const values = [property.id, property.title, property.price, property.currency, property.location, property.url, property.image_url, property.images, property.description, property.source, property.sqft, property.beds, property.baths, property.propertyId, property.transactionType, property.propertyType, property.propertySubtype, property.purchaseType, property.conservationStatus, property.zipCode, property.street, property.floor, property.antiquity, property.phone, property.user_type, property.publication_date];
   const result = await pool.query(query, values);
-  return result.rowCount > 0;
+  return (result.rowCount ?? 0) > 0;
 }
 
 export async function insertIdealistaProperty(property) {
@@ -120,7 +120,7 @@ export async function insertIdealistaProperty(property) {
   `;
   const values = [property.id, property.title, property.price, property.currency, property.location, property.url, property.image_url, property.images, property.description, property.source, property.sqft, property.beds, property.baths, property.user_type, property.phone, property.contact_name, property.agency_logo, property.publication_date];
   const result = await pool.query(query, values);
-  return result.rowCount > 0;
+  return (result.rowCount ?? 0) > 0;
 }
 
 export async function getPropertiesCount() {

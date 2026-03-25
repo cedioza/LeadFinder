@@ -1,13 +1,22 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import { getAllProperties } from './db.js';
+import { getAllProperties, initDb } from './db.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(cors());
 app.use(express.json());
+
+// Initialize DB on startup
+try {
+    await initDb();
+    console.log('Database initialized successfully.');
+} catch (error) {
+    console.error('Failed to initialize database:', error);
+    process.exit(1);
+}
 
 app.get('/api/properties', async (req, res) => {
     try {
