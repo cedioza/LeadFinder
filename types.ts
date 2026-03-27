@@ -3,6 +3,7 @@ export interface Property {
   id: string;
   title: string;
   location: string;
+  province?: string;
   price: number;
   aiEstimate: number;
   sqft: number;

@@ -38,9 +38,22 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property, layout = 'vertica
                 {property.badge}
               </span>
             )}
-            <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider shadow-md ${isAgency ? 'bg-blue-600/90 text-white' : 'bg-[#111418]/80 text-white'}`}>
-              {agencyTag}
-            </span>
+            <div className="flex gap-1">
+              <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider shadow-md ${isAgency ? 'bg-blue-600/90 text-white' : 'bg-[#cbf026] text-[#0b1326]'}`}>
+                {agencyTag}
+              </span>
+              {property.location && (
+                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-black/60 text-white uppercase tracking-wider shadow-md flex items-center gap-0.5">
+                  <span className="material-symbols-outlined text-[10px]">location_on</span>
+                  {(() => {
+                    const knownCities = ['Madrid', 'Valencia', 'Barcelona', 'Sevilla', 'Málaga'];
+                    const found = knownCities.find(city => property.location.toLowerCase().includes(city.toLowerCase()));
+                    if (found) return found;
+                    return property.location.split(',').pop()?.trim() || 'Desconocido';
+                  })()}
+                </span>
+              )}
+            </div>
           </div>
         </Link>
 
@@ -49,7 +62,10 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property, layout = 'vertica
             <h3 className="text-base font-bold text-[#111418] dark:text-white truncate pr-2">{property.title}</h3>
             <span className="text-base font-bold text-primary dark:text-primary-dark">€{property.price.toLocaleString()}</span>
           </div>
-          <p className="text-gray-500 text-xs truncate mb-2">{property.location || 'Ubicación'}</p>
+          <p className="text-gray-500 text-xs truncate mb-2 flex items-center gap-1">
+            <span className="material-symbols-outlined text-[14px]">map</span>
+            {property.location || 'Ubicación'}
+          </p>
 
           <div className="flex gap-3 text-[#617589] dark:text-[#a9bad3] text-xs mb-3">
             <div className="flex items-center gap-1">
@@ -109,11 +125,25 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property, layout = 'vertica
         />
       </div>
 
-      {/* Floating Top Left: Price */}
-      <div className="absolute top-4 left-11 glass-morphic bg-white/10 backdrop-blur-xl border border-white/20 px-3 py-1.5 rounded-full flex items-center gap-1 shadow-md">
-        <span className="text-xs font-black text-white">€{property.price.toLocaleString()}</span>
+      {/* Floating Top Left: Price & City */}
+      <div className="absolute top-4 left-4 flex flex-col gap-1 z-20">
+        <div className="glass-morphic bg-white/10 backdrop-blur-xl border border-white/20 px-3 py-1.5 rounded-full flex items-center gap-1 shadow-md">
+          <span className="text-xs font-black text-white">€{property.price.toLocaleString()}</span>
+        </div>
+        {property.location && (
+          <div className="glass-morphic bg-black/60 backdrop-blur-md border border-white/10 px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm self-start">
+            <span className="material-symbols-outlined text-[12px] text-white">location_on</span>
+            <span className="text-[10px] font-bold text-white uppercase tracking-tight">
+              {(() => {
+                const knownCities = ['Madrid', 'Valencia', 'Barcelona', 'Sevilla', 'Málaga'];
+                const found = knownCities.find(city => property.location.toLowerCase().includes(city.toLowerCase()));
+                if (found) return found;
+                return property.location.split(',').pop()?.trim() || 'Desconocido';
+              })()}
+            </span>
+          </div>
+        )}
       </div>
-
 
       {/* Floating Top Right: Tags */}
       <div className="absolute top-4 right-4 flex flex-col gap-1 items-end">
@@ -122,7 +152,7 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property, layout = 'vertica
             {property.badge}
           </span>
         )}
-        <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider backdrop-blur-sm shadow-md ${isAgency ? 'bg-blue-600/80 text-white' : 'bg-black/60 text-white'}`}>
+        <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider backdrop-blur-sm shadow-md ${isAgency ? 'bg-blue-600/80 text-white' : 'bg-[#cbf026] text-[#0b1326]'}`}>
           {agencyTag}
         </span>
       </div>
@@ -131,7 +161,10 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property, layout = 'vertica
       <div className="absolute bottom-4 inset-x-4 p-4 glass-morphic bg-white/10 backdrop-blur-xl border border-white/10 rounded-xl flex flex-col gap-2 pointer-events-auto">
         <Link to={`/property/${property.id}`}>
           <h3 className="text-base font-bold text-white truncate hover:underline">{property.title}</h3>
-          <p className="text-white/70 text-xs truncate">{property.location || 'Ubicación'}</p>
+          <p className="text-white/70 text-xs truncate flex items-center gap-1">
+            <span className="material-symbols-outlined text-[14px]">map</span>
+            {property.location || 'Ubicación'}
+          </p>
         </Link>
         
         <div className="flex items-center gap-3 mt-1">

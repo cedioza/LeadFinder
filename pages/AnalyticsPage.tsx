@@ -1,8 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 const AnalyticsPage: React.FC = () => {
   const [range, setRange] = useState('Last 7 Days');
+  const [logs, setLogs] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch('/api/search-activity')
+      .then(res => res.json())
+      .then(data => {
+        if (Array.isArray(data)) setLogs(data);
+      })
+      .catch(err => console.error('Error fetching logs:', err));
+  }, []);
+
   const trendData = [
     { name: 'Mon', leads: 40 },
     { name: 'Tue', leads: 65 },
@@ -114,37 +125,45 @@ const AnalyticsPage: React.FC = () => {
 
         {/* Lower Row: Systems + AI Insights */}
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 px-4 pb-12">
-          
-          {/* Bot Health Status */}
+                    {/* Recent Search Activity Logs */}
           <div className="flex flex-col rounded-2xl bg-white dark:bg-surface-dark border border-[#f0f2f4] dark:border-transparent overflow-hidden shadow-sm">
             <div className="px-6 py-5 border-b border-[#f0f2f4] dark:border-[#38485d]/30 flex justify-between items-center bg-[#f8fafc] dark:bg-surface-dark">
-              <h3 className="text-[#111418] dark:text-white text-lg font-black tracking-tight">Scraper Bot Health</h3>
-              <span className="text-[10px] bg-success/10 text-success px-3 py-1.5 rounded-full font-bold uppercase tracking-wider">All Systems Operational</span>
+              <h3 className="text-[#111418] dark:text-white text-lg font-black tracking-tight">Recent Search Activity</h3>
+              <span className="text-[10px] bg-primary/10 text-primary px-3 py-1.5 rounded-full font-bold uppercase tracking-wider">{logs.length} Operations logged</span>
             </div>
-            <div className="divide-y divide-[#f0f2f4] dark:divide-[#38485d]/30">
-              {[
-                { id: 'Idealista-MAD-01', time: '2 mins ago', success: '99.8%', latency: '45ms', status: 'ok', icon: 'check_circle' },
-                { id: 'Fotocasa-BCN-04', time: '5 mins ago', success: '97.2%', latency: '112ms', status: 'ok', icon: 'check_circle' },
-                { id: 'Habitaclia-VAL-02', time: 'Retrying...', success: '82.1%', latency: 'Proxy Timeout', status: 'warn', icon: 'error' }
-              ].map(bot => (
-                <div key={bot.id} className="flex items-center justify-between p-5 hover:bg-background-light dark:hover:bg-surface-high transition-colors">
-                  <div className="flex items-center gap-4">
-                    <div className={`size-10 rounded-full flex items-center justify-center ${bot.status === 'ok' ? 'bg-success/10 text-success' : 'bg-orange-500/10 text-orange-500'}`}>
-                      <span className="material-symbols-outlined text-[20px]">{bot.icon}</span>
-                    </div>
-                    <div>
-                      <p className="text-sm font-bold text-[#111418] dark:text-white">{bot.id}</p>
-                      <p className="text-xs text-[#617589] dark:text-[#a9bad3] font-medium mt-0.5">{bot.time}</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-sm font-black text-[#111418] dark:text-white">{bot.success} Success</p>
-                    <p className={`text-xs font-bold mt-0.5 uppercase tracking-wider ${bot.status === 'ok' ? 'text-[#617589] dark:text-[#38485d]' : 'text-danger'}`}>{bot.latency}</p>
-                  </div>
-                </div>
-              ))}
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-gray-100 dark:border-gray-800 text-gray-400 font-bold uppercase tracking-widest bg-gray-50/50 dark:bg-gray-900/10">
+                    <th className="px-6 py-3">Source</th>
+                    <th className="px-6 py-3">Trigger</th>
+                    <th className="px-6 py-3">Results</th>
+                    <th className="px-6 py-3">Time</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#f0f2f4] dark:divide-[#38485d]/30 font-medium">
+                  {logs.map(log => (
+                    <tr key={log.id} className="hover:bg-background-light dark:hover:bg-surface-high transition-colors">
+                      <td className="px-6 py-4">
+                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${log.source === 'Idealista' ? 'bg-[#ddf06b] text-black' : 'bg-primary text-white'}`}>
+                          {log.source}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 dark:text-gray-300">{log.trigger_type}</td>
+                      <td className="px-6 py-4 font-black text-primary dark:text-primary-dark">{log.results_count} / {log.total_fetched}</td>
+                      <td className="px-6 py-4 text-gray-500 whitespace-nowrap">{new Date(log.timestamp).toLocaleString([], { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' })}</td>
+                    </tr>
+                  ))}
+                  {logs.length === 0 && (
+                    <tr>
+                      <td colSpan={4} className="px-6 py-8 text-center text-gray-400">No activity logged yet.</td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
             </div>
           </div>
+
 
           {/* AI Promotion Widget */}
           <div className="bg-primary dark:bg-gradient-to-br dark:from-primary-dark dark:to-primary-container p-8 md:p-10 rounded-2xl text-white flex flex-col justify-center items-center text-center shadow-xl relative overflow-hidden group">

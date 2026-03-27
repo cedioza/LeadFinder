@@ -1,6 +1,6 @@
 import { ApifyClient } from 'apify-client';
 import dotenv from 'dotenv';
-import { initDb, insertProperty, getPropertiesCount } from './db.js';
+import { initDb, insertProperty, getPropertiesCount, logSearchActivity } from './db.js';
 
 dotenv.config();
 
@@ -20,7 +20,7 @@ const input = {
     "max_pages": 1
 };
 
-export async function runScraper() {
+export async function runScraper(triggerType = 'manual') {
     console.log('Starting Wallapop scraper...');
     await initDb();
 
@@ -63,6 +63,9 @@ export async function runScraper() {
         const totalProperties = await getPropertiesCount();
         console.log(`Finished processing. Inserted ${newInserted} new properties.`);
         console.log(`Total properties tracked: ${totalProperties}`);
+
+        // Log search activity
+        await logSearchActivity('Wallapop', triggerType, newInserted, items.length);
     } catch (err) {
         console.error('Error running scraper:', err.message);
     }
@@ -70,5 +73,7 @@ export async function runScraper() {
 
 // Run immediately if called explicitly
 if (process.argv[1] && process.argv[1].endsWith('scraper.js')) {
-    runScraper();
+    const triggerArg = process.argv.find(arg => arg.startsWith('--trigger='));
+    const trigger = triggerArg ? triggerArg.split('=')[1] : 'manual';
+    runScraper(trigger);
 }

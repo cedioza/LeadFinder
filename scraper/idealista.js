@@ -1,64 +1,98 @@
-import { insertIdealistaProperty, getPropertiesCount } from './db.js';
+import { insertIdealistaProperty, getPropertiesCount, logSearchActivity, pool } from './db.js';
 import dotenv from 'dotenv';
 dotenv.config();
 
 function isFake(item) {
     if (!item.price && item.price !== 0) return true;
-    if (item.price < 500) return true; // Extreme for property prices to be genuine for typical apartments for sale
-    if (!item.suggestedTexts?.title) return true;
-    if (!item.thumbnail) return true; // Fake/suspicious listings often don't have images
-    if (!item.description || item.description.length < 30) return true; // extremely short descriptions
+    if (item.price < 500) return true; 
+    // For commercial, we should be more lenient with thumbnails/titles
+    if (!item.suggestedTexts?.title && !item.suggestedTexts?.subtitle && !item.thumbnail) return true;
+    if (!item.description || item.description.length < 10) return true; 
     return false;
 }
 
-export async function runIdealistaScraper(order = 'relevance') {
-    console.log(`Starting Idealista scraper with order: ${order}...`);
+export async function runIdealistaScraper(order = 'relevance', locationName = '', triggerType = 'manual', sinceDate = '', locationIdOverride = '', isCommercial = false) {
+    let locationId = locationIdOverride;
+    let locName = locationName;
 
-    // URL provided by user (randomized page to accumulate items over time)
-    const page = Math.floor(Math.random() * 10) + 1;
-    const url = `https://idealista7.p.rapidapi.com/listcommercialproperties?order=${order}&operation=sale&locationId=0-EU-ES-28-07-001-079&maxItems=40&locationName=Madrid&numPage=${page}&location=es&locale=es`;
+    // If no ID is provided, try to find the default in the DB
+    if (!locationId) {
+        try {
+            const res = await pool.query('SELECT location_name, idealista_id FROM user_allowed_locations WHERE is_default = true LIMIT 1');
+            if (res.rows.length > 0) {
+                locationId = res.rows[0].idealista_id;
+                if (!locName) locName = res.rows[0].location_name;
+                console.log(`[Idealista] Using default location from DB: ${locName} (ID: ${locationId})`);
+            }
+        } catch (dbErr) {
+            console.error('[Idealista] DB error fetching location:', dbErr.message);
+        }
+    }
+
+    // Default to Madrid if everything fails
+    locationId = locationId || '0-EU-ES-28-07-001-079'; 
+    locName = locName || 'Madrid';
+
+    console.log(`Starting Idealista ${isCommercial ? 'COMMERCIAL ' : ''}scraper for ${locName} (ID: ${locationId}) with order: ${order}...`);
+
+    const numPage = 1;
+    const endpoint = isCommercial ? 'listcommercialproperties' : 'listproperties';
+    
+    let url = `https://idealista7.p.rapidapi.com/${endpoint}?order=${order}&operation=sale&locationId=${locationId}&maxItems=40&locationName=${encodeURIComponent(locName)}&numPage=${numPage}&location=es&locale=es`;
+    
+    if (sinceDate) {
+        url += `&sinceDate=${sinceDate}`;
+    }
+    
     const options = {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
             'x-rapidapi-host': 'idealista7.p.rapidapi.com',
-            'x-rapidapi-key': (process.env.RAPIDAPI_KEY && process.env.RAPIDAPI_KEY.trim() !== "") ? process.env.RAPIDAPI_KEY : '38171e55bamshdf10d5dc9af8de5p198d7fjsn28d311c58a18'
+            'x-rapidapi-key': process.env.RAPIDAPI_KEY
         }
     };
 
     try {
         const response = await fetch(url, options);
-        console.log(`Idealista API response status: ${response.status}`);
         if (!response.ok) {
             throw new Error(`Idealista API responded with status ${response.status}`);
         }
 
         const data = await response.json();
-        // Debug logger
-        console.log('Idealista Response Keys:', Object.keys(data));
         const items = data.elementList || [];
-        console.log(`Fetched ${items.length} items from Idealista API.`);
+        console.log(`Fetched ${items.length} items from Idealista ${isCommercial ? 'Commercial' : ''} API.`);
 
-        // Apply Fake Filter
         const validItems = items.filter(item => !isFake(item));
-        console.log(`Filtered ${items.length - validItems.length} items as fakes. Valid items: ${validItems.length}`);
-
         let newInserted = 0;
 
         for (const item of validItems) {
-            const title = item.suggestedTexts?.title || 'No title';
-            const location = item.address ? `${item.address}${item.district ? ', ' + item.district : ''}` : (item.suggestedTexts?.subtitle || 'Madrid');
+            const title = item.suggestedTexts?.title || item.suggestedTexts?.subtitle || 'No title';
+            const locationStr = item.address ? `${item.address}${item.district ? ', ' + item.district : ''}` : (item.suggestedTexts?.subtitle || locName);
+            const finalLocation = locationStr.toLowerCase().includes(locName.toLowerCase()) ? locationStr : `${locationStr}, ${locName}`;
             
-            // Extract images
             let allImages = [];
             if (item.multimedia?.images && Array.isArray(item.multimedia.images)) {
                 allImages = item.multimedia.images.map(img => img.url).filter(u => u);
             }
             const imagesJson = JSON.stringify(allImages);
 
-            // Classify Agency vs Private
-            let userType = 'Private'; // Default
-            if (item.contactInfo?.userType === 'professional') {
+            // Classification Logic - Optimized for Private detection
+            let userType = 'Private'; 
+            
+            // Explicit Private check first
+            const isExplicitlyPrivate = 
+                item.contactInfo?.userType === 'private' || 
+                item.advertiserContact?.type === 'private' ||
+                item.advertiserContact?.type === 'individual';
+
+            const isExplicitlyProfessional = 
+                item.contactInfo?.userType === 'professional' || 
+                item.advertiserContact?.type === 'professional' ||
+                item.contactInfo?.agencyLogo || 
+                (item.commercialName && item.commercialName.length > 3);
+
+            if (isExplicitlyProfessional && !isExplicitlyPrivate) {
                 userType = 'Agency';
             }
 
@@ -67,7 +101,8 @@ export async function runIdealistaScraper(order = 'relevance') {
                 title: title,
                 price: item.price !== undefined ? parseFloat(item.price) : null,
                 currency: 'EUR',
-                location: location,
+                location: finalLocation,
+                province: item.province || locName,
                 url: item.url || '',
                 image_url: item.thumbnail || '',
                 images: imagesJson,
@@ -87,26 +122,57 @@ export async function runIdealistaScraper(order = 'relevance') {
                 property.id = property.url || Math.random().toString(36).substring(7);
             }
 
+            // FILTER: Only keep Private sellers
+            if (property.user_type === 'Agency') continue;
+
             const inserted = await insertIdealistaProperty(property);
             if (inserted) {
                 newInserted++;
             }
         }
 
-        const totalProperties = await getPropertiesCount();
-        console.log(`Finished processing Idealista. Inserted ${newInserted} new properties.`);
-        console.log(`Total properties tracked: ${totalProperties}`);
+        console.log(`Finished processing Idealista ${isCommercial ? 'Commercial' : ''}. Inserted ${newInserted} new properties.`);
+        await logSearchActivity('Idealista', triggerType, newInserted, items.length, url, locationId);
+        return newInserted;
     } catch (err) {
         console.error('Error running Idealista scraper:', err.message);
+        return 0;
     }
 }
 
-// Run immediately if called explicitly
+export async function runComprehensiveIdealistaScraper(order = 'relevance', locationName = '', triggerType = 'manual', sinceDate = '', locationIdOverride = '') {
+    console.log('[Idealista] Starting Comprehensive Sweep (Residential + Commercial)...');
+    const resCount = await runIdealistaScraper(order, locationName, triggerType, sinceDate, locationIdOverride, false);
+    const comCount = await runIdealistaScraper(order, locationName, triggerType, sinceDate, locationIdOverride, true);
+    console.log(`[Idealista] Comprehensive Sweep Finished. Total: ${resCount + comCount} new leads.`);
+}
+
 if (process.argv[1] && process.argv[1].endsWith('idealista.js')) {
     import('./db.js').then(async ({ initDb }) => {
         await initDb();
         const orderArg = process.argv.find(arg => arg.startsWith('--order='));
         const order = orderArg ? orderArg.split('=')[1] : 'relevance';
-        runIdealistaScraper(order);
+        
+        const locationArg = process.argv.find(arg => arg.startsWith('--location='));
+        const location = locationArg ? locationArg.split('=')[1] : '';
+        
+        const triggerArg = process.argv.find(arg => arg.startsWith('--trigger='));
+        const trigger = triggerArg ? triggerArg.split('=')[1] : 'manual';
+        
+        const sinceDateArg = process.argv.find(arg => arg.startsWith('--sinceDate='));
+        const sinceDate = sinceDateArg ? sinceDateArg.split('=')[1] : '';
+        
+        const locationIdOverrideArg = process.argv.find(arg => arg.startsWith('--locationId='));
+        const locationIdOverride = locationIdOverrideArg ? locationIdOverrideArg.split('=')[1] : '';
+        
+        const isComprehensive = process.argv.includes('--comprehensive');
+        const isCommercial = process.argv.includes('--commercial');
+
+        if (isComprehensive) {
+            await runComprehensiveIdealistaScraper(order, location, trigger, sinceDate, locationIdOverride);
+        } else {
+            await runIdealistaScraper(order, location, trigger, sinceDate, locationIdOverride, isCommercial);
+        }
+        process.exit(0);
     });
 }

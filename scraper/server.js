@@ -1,7 +1,8 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import { getAllProperties, initDb } from './db.js';
+import { getAllProperties, initDb, getSearchActivityLogs, getUserAllowedLocations, getUserSettings, upsertUserSettings, pool } from './db.js';
+import { runComprehensiveFotocasaScraper } from './fotocasa.js'; // New import
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -20,11 +21,110 @@ try {
 
 app.get('/api/properties', async (req, res) => {
     try {
-        const properties = await getAllProperties();
-        res.json(properties);
+        const allProperties = await getAllProperties();
+        const userId = req.query.userId;
+
+        // If no userId provided, return all (backward compat)
+        if (!userId) {
+            return res.json(allProperties);
+        }
+
+        // Check if user is admin — admin sees everything
+        const userCheck = await pool.query(
+            "SELECT raw_user_meta_data->>'email' as email FROM auth.users WHERE id = $1",
+            [userId]
+        ).catch(() => null);
+
+        const userEmail = userCheck?.rows?.[0]?.email;
+
+        if (userEmail === 'drask390@gmail.com') {
+            return res.json(allProperties);
+        }
+
+        // Get allowed locations for this user
+        const locResult = await pool.query(
+            'SELECT location_name FROM user_allowed_locations WHERE user_id = $1',
+            [userId]
+        );
+
+        if (locResult.rows.length === 0) {
+            // No locations configured → return all (fallback)
+            return res.json(allProperties);
+        }
+
+        const allowedNames = locResult.rows.map(r => r.location_name.toLowerCase());
+
+        // Filter: property location or province must contain one of the allowed location names
+        const filtered = allProperties.filter(prop => {
+            const loc = (prop.location || '').toLowerCase();
+            const prov = (prop.province || '').toLowerCase();
+            return allowedNames.some(name => loc.includes(name) || prov.includes(name));
+        });
+
+        res.json(filtered);
     } catch (error) {
         console.error('Error fetching properties:', error);
         res.status(500).json({ error: 'Failed to fetch properties' });
+    }
+});
+
+app.get('/api/search-activity', async (req, res) => {
+    try {
+        const logs = await getSearchActivityLogs();
+        res.json(logs);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/user-locations', async (req, res) => {
+    const userId = req.query.userId;
+    if (!userId) return res.status(400).json({ error: 'userId is required' });
+    try {
+        const locations = await getUserAllowedLocations(userId);
+        res.json(locations);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/admin/locations', async (req, res) => {
+    try {
+        const result = await pool.query('SELECT MIN(id) as id, location_name, idealista_id, fotocasa_id, is_default FROM user_allowed_locations GROUP BY location_name, idealista_id, fotocasa_id, is_default');
+        if (result.rows.length === 0) {
+            // Seed defaults for Admin if empty
+            return res.json([
+                { id: 1, location_name: 'Madrid', idealista_id: '0-EU-ES-28-07-001-079', fotocasa_id: '724,14,28,173,0,28079,0,0,0', is_default: true },
+                { id: 2, location_name: 'Ciudad Real', idealista_id: '0-EU-ES-13', fotocasa_id: '724,14,13,5,0,13034,0,0,0', is_default: false }
+            ]);
+        }
+        res.json(result.rows);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/user/settings', async (req, res) => {
+    const { userId } = req.query;
+    if (!userId) return res.status(400).json({ error: 'userId is required' });
+    try {
+        const settings = await getUserSettings(userId);
+        res.json(settings || {});
+    } catch (error) {
+        console.error('Error fetching user settings:', error);
+        res.status(500).json({ error: 'Failed to fetch user settings' });
+    }
+});
+
+app.post('/api/user/settings', async (req, res) => {
+    const { userId, filters } = req.body;
+    if (!userId || !filters) return res.status(400).json({ error: 'userId and filters are required' });
+    try {
+        await upsertUserSettings(userId, filters);
+        res.json({ success: true });
+    } catch (error) {
+        console.error('Error saving user settings:', error);
+        res.status(500).json({ error: 'Failed to save user settings' });
     }
 });
 
@@ -43,7 +143,7 @@ app.post('/api/scrape/wallapop', (req, res) => {
         return res.status(400).json({ error: 'Apify API token is required' });
     }
 
-    exec('npm run scrape', {
+    exec('npm run scrape -- --trigger=manual', {
         cwd: __dirname,
         env: { ...process.env, APIFY_API_TOKEN: token }
     }, (error, stdout, stderr) => {
@@ -60,27 +160,41 @@ app.post('/api/scrape/wallapop', (req, res) => {
 });
 
 app.post('/api/scrape/fotocasa', (req, res) => {
-    console.log('Manual Fotocasa scrape triggered via API...');
-    const sorting = req.body.sorting || 'scoring';
+    const sorting = req.body.sorting || 'latest';
+    const locationName = req.body.location || 'Valencia';
+    const locationId = req.body.locationId || '';
+    
+    console.log('--- Fotocasa Scrape Triggered ---');
+    console.log('Location Name:', locationName);
+    console.log('Location ID (from req):', locationId);
+    console.log('Sorting:', sorting);
 
-    exec(`node fotocasa.js --sorting=${sorting}`, { cwd: __dirname }, (error, stdout, stderr) => {
-        if (error) {
-            console.error(`Scrape execution error: ${error.message}`);
-            return res.status(500).json({ error: 'Failed to run scraper', details: error.message });
-        }
-        if (stderr) {
-            console.error(`Scrape stderr: ${stderr}`);
-        }
-        console.log(`Scrape output: ${stdout}`);
-        res.json({ message: 'Scraping Fotocasa completed successfully', output: stdout });
-    });
+    let command = `node fotocasa.js --sorting=${sorting} --location="${locationName}" --trigger=manual --comprehensive`;
+    if (locationId) command += ` --locationId=${locationId}`;
+
+    // Run in background without waiting
+    console.log(`[Server] Spawning background scraper: ${command}`);
+    const scraperProcess = exec(command, { cwd: __dirname });
+    
+    scraperProcess.stdout.on('data', (data) => console.log(`[Scraper Output]: ${data}`));
+    scraperProcess.stderr.on('data', (data) => console.error(`[Scraper Error]: ${data}`));
+    scraperProcess.on('close', (code) => console.log(`[Server] Scraper process exited with code ${code}`));
+
+    res.json({ success: true, message: 'Comprehensive Scraping started in background' });
 });
 
 app.post('/api/scrape/idealista', (req, res) => {
     console.log('Manual Idealista scrape triggered via API...');
     const order = req.body.order || 'relevance';
+    const sinceDate = req.body.sinceDate || '';
+    const locationId = req.body.locationId || '';
+    const location = req.body.location || 'Madrid';
 
-    exec(`node idealista.js --order=${order}`, { cwd: __dirname }, (error, stdout, stderr) => {
+    let command = `node idealista.js --order=${order} --trigger=manual --location="${location}" --comprehensive`;
+    if (sinceDate) command += ` --sinceDate=${sinceDate}`;
+    if (locationId) command += ` --locationId=${locationId}`;
+
+    exec(command, { cwd: __dirname }, (error, stdout, stderr) => {
         if (error) {
             console.error(`Scrape execution error: ${error.message}`);
             return res.status(500).json({ error: 'Failed to run Idealista scraper', details: error.message });

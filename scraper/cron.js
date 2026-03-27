@@ -12,21 +12,21 @@ cron.schedule('0 * * * *', async () => {
     
     try {
         console.log('--- Running Wallapop ---');
-        await runScraper();
+        await runScraper('cron');
     } catch (e) {
         console.error('Error running Wallapop scraper:', e.message);
     }
 
     try {
         console.log('--- Running Idealista ---');
-        await runIdealistaScraper('relevance');
+        await runIdealistaScraper('relevance', 'Madrid', 'cron');
     } catch (e) {
         console.error('Error running Idealista scraper:', e.message);
     }
 
     try {
         console.log('--- Running Fotocasa ---');
-        await runFotocasaScraper('scoring');
+        await runFotocasaScraper('scoring', 'cron');
     } catch (e) {
         console.error('Error running Fotocasa scraper:', e.message);
     }
